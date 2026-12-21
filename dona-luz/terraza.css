@@ -1,0 +1,228 @@
+html {scroll-padding-top:72px}
+body {margin:0}
+header a[href="#reservar"] {white-space:nowrap}
+#top {
+  --accent:#ffcf87; --sky:#35241b;
+  display:flex; flex-direction:column; position:relative; isolation:isolate; overflow:hidden;
+  color:#fff9ef; background:var(--sky); min-height:max(690px,100svh);
+  padding:clamp(110px,14vh,165px) 7% 32px; font-family:Jost,sans-serif;
+}
+#top[data-scene=night]{--accent:#f6cb83;--sky:#0e1e3a}
+#top[data-scene=rain]{--accent:#c5e7ee;--sky:#233639}
+.sky-photo,.sky-photo div,.sky-photo:after,.drops{position:absolute;inset:0;pointer-events:none}
+.sky-photo{z-index:-3}
+.sky-photo div{opacity:0;transition:opacity .85s; background-size:cover;background-position:center}
+.sky-photo .sun{background-image:url(assets/hero/hero-3.png);transform:scale(1.34);transform-origin:53% 32%;filter:sepia(.26) saturate(1.38)}
+.sky-photo .afternoon{background-image:url(assets/hero/hero-1.png);transform:scale(1.38)}
+.sky-photo .night{background-image:url(assets/hero/hero-2.png);transform:scale(1.32);transform-origin:50% 27%}
+#top[data-period=sunset] .sun,#top[data-period=night] .night,#top[data-period=afternoon] .afternoon{opacity:1}
+.sky-photo:after {content:"";background:linear-gradient(180deg,#0d1219a8,transparent 28%,transparent 58%,#0d1016d9),linear-gradient(90deg,#0b0c11af 0%,#11101663 42%,transparent 69%,#12101564)}
+#top:before{content:"";position:absolute;inset:0;z-index:-2;transition:background .8s;background:radial-gradient(ellipse at 60% 32%,#ffb04d52,transparent 38%),linear-gradient(180deg,#b65c2130,#e06b181f 36%,transparent 67%)}
+#top[data-scene=rain]:before{background:#16354955}
+#top[data-scene=night]:before{background:linear-gradient(#04154470,#0c204c25,#110e2744)}
+.drops{z-index:-1;opacity:0;transition:opacity .7s}
+[data-scene=rain] .drops{opacity:1}
+.drops i{position:absolute;width:1.5px;height:7vh;background:linear-gradient(transparent,#fff8);border-radius:100%;animation:fall linear infinite}
+@keyframes fall{from{transform:translate(5vw,-10vh) rotate(7deg)}to{transform:translate(-9vw,115vh) rotate(7deg)}}
+#top svg{width:20px;height:20px;flex-shrink:0}
+.sky-body{display:flex;align-items:center;justify-content:space-between;margin:auto;width:min(100%,1220px);gap:30px;padding:24px 0 42px}
+.sky-copy{width:56%}
+.address,.sky-actions,.sky-actions a,.conditions,.temperature,.pick,.times,.modes,.modes button{display:flex;align-items:center}
+.address{gap:10px;font-size:13px;font-weight:500;letter-spacing:.23em;text-transform:uppercase}
+.address svg{color:var(--accent)}
+.sky-copy h1{font:400 clamp(70px,7vw,114px)/1.04 'Playfair Display',Georgia,serif;letter-spacing:-.043em;margin:24px 0 25px;text-shadow:0 3px 26px #20120640}
+.sky-copy em{display:block;color:var(--accent);transition:color .7s}
+.sky-copy p{font-size:clamp(18px,1.45vw,22px);max-width:38ch;line-height:1.52;font-weight:400;margin:0;text-wrap:pretty;text-shadow:0 1px 10px #0009}
+.sky-actions{gap:28px;margin-top:35px}
+#top .sky-actions a{font-size:16px;justify-content:center;gap:17px;font-weight:500;transition:all .22s}
+#top .primary{border-radius:40px;padding:15px 26px;background:#fff7e8;color:#211d18}
+#top .primary:hover{background:var(--accent);transform:translateY(-2px)}
+#top .secondary{color:#fff7ea;border-bottom:1px solid currentColor;padding:5px 0}
+#top .secondary:hover{color:var(--accent)}
+.glass,.modes{background:linear-gradient(125deg,#28221f87,#18191eac);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid #fff5;box-shadow:0 18px 56px #14130e27,inset 0 1px #fff1}
+.glass{width:clamp(330px,28vw,394px);padding:26px 30px;border-radius:26px;animation:enter .8s ease-out}
+@keyframes enter{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+.conditions,.times{justify-content:space-between}
+.glass strong{display:block;font:400 23px/1.2 'Playfair Display',Georgia,serif}
+.glass small{display:block;font-size:14px;color:#fffbefdb}
+.conditions small{margin-top:5px}
+.temperature{font-size:28px;font-weight:400;gap:9px}
+#top .temperature svg{width:30px;height:30px;color:var(--accent)}
+[data-sky=sun]:not([data-period=night]) .temperature svg{animation:rotate 35s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.dial{text-align:center;position:relative;margin:25px 0 16px;padding:43px 0 0}
+#top .dial svg{position:absolute;inset:0;width:100%;height:100px;color:var(--accent)}
+.point{filter:drop-shadow(0 0 6px currentColor)}
+.digits{font-size:clamp(52px,4.6vw,67px);line-height:1.05;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.digits.long{font-size:39px;line-height:1.55}
+.caption,.pick small{text-transform:uppercase;font-size:10.5px;letter-spacing:.17em;font-weight:500;color:var(--accent)}
+.caption{margin-top:5px}
+.times{font-size:13px;color:#fff9eeeb}
+#top .pick{margin-top:20px;padding-top:20px;border-top:1px solid #fff4;color:inherit;gap:13px}
+#top .pick:hover{color:var(--accent)}
+.pick-icon{display:grid;place-items:center;flex-shrink:0;color:var(--accent);border:1px solid #fff4;width:44px;height:44px;border-radius:50%}
+#top .pick-icon svg{width:24px;height:24px}
+.pick strong{font-size:20px;margin-top:3px}
+.pick>svg{margin-left:auto;transform:rotate(-40deg)}
+.sky-bottom{margin:0 auto;position:relative}
+.modes{border-radius:50px;padding:5px;gap:2px;width:max-content;background:#17161788}
+.modes button{gap:7px;border:0;border-radius:36px;background:none;color:#fff9ef;padding:11px 20px;cursor:pointer;font-size:15px;line-height:20px;transition:background .3s,color .3s}
+#top .modes svg{width:17px;height:17px}
+.modes button:hover{background:#fff2}
+.modes button[aria-pressed=true]{background:#fff4e2;color:#27241f}
+.weather-note{position:absolute;top:calc(100% + 4px);text-align:center;width:100%;font-size:12px}
+#top .weather-note a{color:inherit;text-decoration:underline}
+@media(max-width:1050px){
+  #top{padding-inline:5%}
+  .sky-copy h1{font-size:6.9vw}
+  .sky-copy p{font-size:17px;max-width:33ch}
+  .sky-actions{gap:20px}
+  .glass{width:310px;padding:22px}
+  header nav{gap:15px!important}
+  header nav a{font-size:11px!important}
+  header a[href="#reservar"]{font-size:11px!important;padding:12px 16px!important}
+  .pick strong{font-size:18px}
+}
+@media(max-width:780px){
+  #top{min-height:100svh;padding:88px 18px 31px}
+  .sky-body{flex-direction:column;text-align:center;padding:12px 0 22px;gap:28px}
+  .sky-copy{width:100%}
+  .sky-copy h1{font-size:clamp(46px,13vw,68px);margin:14px 0 16px}
+  .sky-copy p{font-size:16px;margin:auto;line-height:1.4;max-width:37ch}
+  .sky-actions,.address{justify-content:center}
+  .address{font-size:10.5px;gap:6px}
+  #top .address svg{height:16px;width:16px}
+  .sky-actions{margin-top:21px}
+  #top .sky-actions a{font-size:14px;gap:10px}
+  #top .primary{padding:12px 18px}
+  .glass{width:min(100%,385px);padding:16px 21px;border-radius:21px;text-align:left}
+  .glass strong{font-size:18px}
+  .glass small{font-size:12px;margin-top:2px}
+  .temperature{font-size:23px}
+  .dial{margin:8px 0 0;padding-top:20px}
+  #top .dial svg{height:65px}
+  .digits{font-size:44px}
+  .digits.long{font-size:32px}
+  .caption,.pick small{font-size:9px}
+  .times{font-size:12px;margin-top:5px}
+  #top .pick{padding-top:11px;margin-top:11px}
+  .pick-icon{width:38px;height:38px}
+  .modes{padding:4px;gap:0}
+  .modes button{padding:10px clamp(8px,2.7vw,17px);font-size:13px;gap:5px}
+  .sky-photo:after{background:linear-gradient(#0b1019b5,#1e100971 37%,#0c0f144d 66%,#101317be)}
+  .sky-photo .sun{background-position:72% 45%}
+  header>div{gap:8px!important}
+  header>div>div{gap:5px!important}
+  header a[href="#reservar"]{font-size:10px!important;letter-spacing:.08em!important;padding:10px 12px!important}
+  header a[aria-label*="inicio"]{height:34px!important}
+}
+@media(max-width:370px){
+  #top{padding-inline:12px}
+  .modes button{padding:10px 7px;gap:4px}
+  #top .modes svg{width:14px}
+  .sky-actions{gap:12px}
+  #top .sky-actions a{font-size:13px}
+  .glass{padding-inline:15px}
+  header a[aria-label*="inicio"]{height:29px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .drops{display:none}
+}
+@media(max-width:780px) and (max-height:740px){
+  #top{padding-top:72px;padding-bottom:24px}
+  .sky-body{gap:16px;padding:4px 0 16px}
+  .sky-copy h1{font-size:min(12vw,46px);margin:10px 0}
+  .sky-copy p{font-size:14px;max-width:38ch}
+  .sky-actions{margin-top:13px}
+  .glass{padding-block:11px}
+  .dial{margin-top:4px;padding-top:16px}
+  #top .dial svg{height:56px}
+  .digits{font-size:38px}
+  .digits.long{font-size:29px}
+  #top .pick{margin-top:7px;padding-top:8px}
+  .weather-note{top:100%;font-size:11px}
+}
+#carta [role=tablist]+div{display:none!important}
+#carta [role=tablist]{scroll-padding-inline:20px}
+
+/* The hour selects the view. Weather changes light, colour and rain independently. */
+.sky-photo{transition:filter .8s}
+#top[data-sky=heat]{--accent:#ffbe80}
+#top[data-sky=heat] .sky-photo{filter:saturate(1.3) sepia(.17)}
+#top[data-period=afternoon]:not([data-sky=heat]):before{background:#1b324624}
+#top[data-sky=rain] .sky-photo{filter:saturate(.24) brightness(.77)}
+#top[data-sky=rain]:before{background:#14364f66}
+#top[data-sky=cold]{--accent:#c6e7ff}
+#top[data-sky=cold] .sky-photo{filter:saturate(.56)}
+#top[data-sky=cold]:before{background:linear-gradient(120deg,#0d244990,#2f5c9555,#0a1f3870)}
+#top[data-sky=mild] .sky-photo{filter:saturate(.67)}
+#top:not([data-sky=rain]) .drops i{animation-play-state:paused}
+.sky-copy p{min-height:4.56em;max-width:40ch}
+.periods,.climates{display:flex;align-items:center;gap:2px;padding-right:6px;border-right:1px solid #fff4;margin-right:4px}
+.modes button{padding:11px 15px}
+.modes button[data-mode=live]{color:var(--accent)}
+.modes button[data-mode=live][aria-pressed=true]{color:#252017}
+.modes .climates button[aria-pressed=true]{background:var(--accent)}
+.proposal-tag{display:block;color:#ffcf87;text-transform:uppercase;letter-spacing:.17em;font-size:11px;font-weight:500;margin-bottom:10px}
+#carta [role=tab]:focus-visible,.modes button:focus-visible,#top a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:980px){
+  .modes button{font-size:14px;padding-inline:10px}
+  .sky-copy h1{font-size:6.5vw}
+  .sky-actions{gap:15px}
+  #top .sky-actions a{font-size:14px;gap:8px}
+}
+@media(max-width:780px){
+  .sky-copy h1{font-size:clamp(41px,12.7vw,68px)}
+  .sky-copy p{min-height:4.2em;max-width:38ch}
+  .sky-body{gap:20px;padding:8px 0 18px}
+  .modes{display:grid;grid-template-columns:1fr auto;gap:4px;padding:6px 7px;border-radius:26px;margin:auto}
+  .periods,.climates{gap:0;justify-content:space-between;padding:0;margin:0;border:0}
+  .climates{grid-column:span 2;grid-row:2}
+  .modes button{font-size:13px;gap:5px;padding:9px 10px;justify-content:center}
+  .modes [data-mode=live]{border:1px solid #fff4}
+  .modes .climates button{flex-grow:1}
+  #top .modes svg{width:16px}
+  .sky-copy h1{margin:11px 0 14px}
+  .sky-actions{margin-top:16px}
+}
+@media(max-width:410px){
+  #top .periods svg{display:none}
+  .modes button{padding-inline:9px}
+}
+@media(max-width:370px){
+  .modes button{padding-inline:7px;font-size:12px;gap:4px}
+  #top .modes svg{width:14px}
+  #top .sky-actions a{font-size:13px}
+  #top .primary{padding-inline:14px}
+}
+@media(max-width:780px) and (max-height:740px){
+  .sky-body{gap:12px;padding:3px 0 12px}
+  .sky-copy h1{font-size:min(11.6vw,45px);margin:7px 0 9px}
+  .sky-actions{margin-top:10px}
+  .modes button{padding-block:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  #top *,#top:before,.sky-photo:after{animation:none!important;transition:none!important}
+}
+@media(min-width:781px){
+  .modes .climates button[data-mode=sun]{min-width:110px;justify-content:center}
+  .sky-copy p{min-height:3.04em}
+}
+@media(min-width:781px) and (max-width:855px){
+  .modes button{padding-inline:7px;gap:4px}
+  .sky-copy p{min-height:4.56em}
+}
+@media(max-width:780px){
+  .sky-bottom{width:min(100%,400px)}
+  .modes{width:100%}
+  .periods button{flex-grow:1}
+  .sky-photo:after{background:linear-gradient(#0b1019bd,#100e1266 47%,#080d1547 66%,#101317be)}
+  #top[data-period=afternoon] .sky-photo:after{background:linear-gradient(#0b1019bd,#19110b9c 42%,#0c0f144d 66%,#101317be)}
+}
+@media(max-width:410px){
+  .modes .climates button[data-mode=sun]{min-width:93px}
+}
+@media(max-width:370px){
+  .modes .climates button[data-mode=sun]{min-width:81px}
+}

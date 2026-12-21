@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doña Luz Rooftop · Demo</title>
+<meta name="description" content="Demo interactiva de landing page para Doña Luz — The Madrid Rooftop.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Doña Luz · La última luz de Madrid">
+<meta property="og:description" content="Descubre cómo cambia la azotea con el tiempo en Madrid y cuánto queda para la puesta de sol. Demo interactiva.">
+<meta property="og:url" content="https://maxnodo.github.io/propuestas-comerciales/dona-luz/">
+<meta property="og:image" content="https://maxnodo.github.io/propuestas-comerciales/dona-luz/assets/hero/hero-3.png">
+<meta property="og:image:alt" content="Vistas al atardecer desde la terraza de Doña Luz">
+<link rel="icon" href="./assets/meta/favicon-192x192.png">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="./terraza.css?v=propuestas1">
+<link rel="preload" href="./assets/hero/hero-3.png" as="image">
+<script src="./vendor/react.production.min.js"></script>
+<script src="./vendor/react-dom.production.min.js"></script>
+<script src="./terraza.js?v=propuestas1"></script>
+<script src="./support.js"></script>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F5EFE6;color:#12211B;font-family:Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+img{display:block}
+button,input,select,textarea{font-family:inherit}
+a{color:#C9663B;text-decoration:none}
+a:hover{color:#12211B}
+:focus-visible{outline:2px solid #C9A227;outline-offset:3px}
+[data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+[data-noscrollbar]::-webkit-scrollbar{display:none}
+[data-noscrollbar]{scrollbar-width:none;-ms-overflow-style:none}
+@keyframes dl-pulse{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 16px rgba(37,211,102,0)}}
+@keyframes dl-bounce{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(10px);opacity:.4}}
+@keyframes dl-dot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes dl-pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes dl-draw{to{stroke-dashoffset:0}}
+@keyframes dl-slidein{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes dl-menuin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</helmet>
+
+<div style="overflow-x:hidden">
+
+<header style="position:fixed;top:0;left:0;right:0;z-index:60;transition:background .35s ease,box-shadow .35s ease,padding .35s ease;background:{{ headerBg }};box-shadow:{{ headerShadow }};padding:{{ headerPad }} clamp(18px,4vw,56px)">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="#top" aria-label="Doña Luz — inicio" style="display:block;flex:none;position:relative;height:{{ logoH }};transition:height .35s ease">
+      <img src="./assets/header/logo-blanco.png" alt="Doña Luz Madrid" style="height:100%;width:auto;transition:opacity .35s ease;opacity:{{ logoLight }}">
+      <img src="./assets/header/logo-color.png" alt="" style="position:absolute;top:0;left:0;height:100%;width:auto;transition:opacity .35s ease;opacity:{{ logoDark }}">
+    </a>
+    <nav aria-label="Principal" style="display:{{ navDisplay }};align-items:center;gap:clamp(18px,2.4vw,36px)">
+      <a href="#donaluz" style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;white-space:nowrap;color:{{ navColor }};transition:color .3s" style-hover="color:#C9A227">Doña Luz</a>
+      <a href="#carta" style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;white-space:nowrap;color:{{ navColor }};transition:color .3s" style-hover="color:#C9A227">Carta</a>
+      <a href="#cocteleria" style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;white-space:nowrap;color:{{ navColor }};transition:color .3s" style-hover="color:#C9A227">Coctelería</a>
+      <a href="#eventos" style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;white-space:nowrap;color:{{ navColor }};transition:color .3s" style-hover="color:#C9A227">Eventos</a>
+      <a href="#contacto" style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;white-space:nowrap;color:{{ navColor }};transition:color .3s" style-hover="color:#C9A227">Contacto</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:12px;flex:none">
+      <a href="#reservar" style="display:{{ headerCta }};background:#C9663B;color:#F5EFE6;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:13px 22px;border-radius:999px;transition:background .3s,transform .3s" style-hover="background:#12211B;color:#F5EFE6;transform:translateY(-2px)">Reservar mesa</a>
+      <button type="button" aria-label="Abrir menú" onClick="{{ openMenu }}" style="display:{{ burgerDisplay }};flex-direction:column;align-items:flex-end;justify-content:center;gap:5px;width:44px;height:44px;background:none;border:0;padding:0;cursor:pointer">
+        <span style="display:block;width:24px;height:1.5px;background:{{ navColor }}"></span>
+        <span style="display:block;width:24px;height:1.5px;background:{{ navColor }}"></span>
+        <span style="display:block;width:16px;height:1.5px;background:{{ navColor }}"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Menú de navegación" style="position:fixed;inset:0;z-index:80;background:#1F3A2E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:80px 24px calc(28px + env(safe-area-inset-bottom));animation:dl-slidein .3s ease">
+    <button type="button" aria-label="Cerrar menú" onClick="{{ closeMenu }}" style="position:absolute;top:12px;right:12px;width:44px;height:44px;background:none;border:0;color:#F5EFE6;font-size:30px;line-height:1;cursor:pointer">×</button>
+    <img src="./assets/iconos/simbolo-sol.png" alt="" style="width:46px;opacity:.75;margin-bottom:6px">
+    <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="5">
+      <a href="{{ l.href }}" onClick="{{ closeMenu }}" style="font-family:Playfair Display,serif;font-size:clamp(28px,8vw,36px);color:#F5EFE6;line-height:1.1;animation:dl-menuin .5s cubic-bezier(.22,.61,.36,1) both;animation-delay:{{ l.delay }}">{{ l.label }}</a>
+    </sc-for>
+    <a href="#reservar" onClick="{{ closeMenu }}" style="margin-top:auto;width:100%;max-width:420px;text-align:center;background:#C9663B;color:#F5EFE6;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:19px 30px;border-radius:999px">Reservar mesa</a>
+  </div>
+</sc-if>
+
+<madrid-rooftop id="top"></madrid-rooftop>
+
+<section id="donaluz" style="padding:clamp(64px,10vw,128px) clamp(20px,5vw,56px)">
+  <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,6vw,80px);align-items:center">
+    <div data-reveal>
+      <p style="margin:0 0 16px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C9A227;font-weight:500">Caerás en la tentación</p>
+      <h2 style="margin:0 0 20px;font-family:Playfair Display,serif;font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1.08;color:#12211B">Un sabor auténtico</h2>
+      <p style="margin:0 0 30px;font-size:clamp(16px,1.4vw,18px);line-height:1.75;color:rgba(18,33,27,.72);max-width:44ch;font-weight:300;text-wrap:pretty">Para hacer una pausa a la hora del aperitivo, tomar una copa o cóctel en buena compañía o disfrutar de nuestra cuidada carta.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a href="#carta" style="border:1px solid rgba(18,33,27,.2);color:#12211B;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;border-radius:999px;transition:all .3s" style-hover="background:#12211B;color:#F5EFE6;border-color:#12211B">Comida y cena</a>
+        <a href="#propuesta" style="border:1px solid rgba(18,33,27,.2);color:#12211B;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;border-radius:999px;transition:all .3s" style-hover="background:#12211B;color:#F5EFE6;border-color:#12211B">Nuestra propuesta</a>
+        <a href="#cocteleria" style="border:1px solid rgba(18,33,27,.2);color:#12211B;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;border-radius:999px;transition:all .3s" style-hover="background:#12211B;color:#F5EFE6;border-color:#12211B">Coctelería</a>
+      </div>
+    </div>
+    <div data-reveal style="position:relative;padding:0 0 22px 22px">
+      <div style="position:absolute;left:0;bottom:0;width:72%;height:72%;background:#C9663B;border-radius:16px"></div>
+      <img loading="lazy" src="./assets/carta/ensalada.jpeg" alt="Ensalada de temporada servida en la azotea de Doña Luz" style="position:relative;width:100%;height:clamp(280px,42vw,520px);object-fit:cover;border-radius:16px;box-shadow:0 24px 60px -30px rgba(18,33,27,.5)">
+    </div>
+  </div>
+</section>
+
+<div style="display:flex;align-items:center;justify-content:center;gap:20px;padding:0 20px 8px;opacity:.55">
+  <span style="display:block;width:min(180px,18vw);height:1px;background:linear-gradient(90deg,transparent,rgba(18,33,27,.35))"></span>
+  <img loading="lazy" src="./assets/iconos/simbolo-estrella.png" alt="" style="width:20px">
+  <img loading="lazy" src="./assets/iconos/simbolo-sol.png" alt="" style="width:28px">
+  <img loading="lazy" src="./assets/iconos/simbolo-circulo.png" alt="" style="width:20px">
+  <span style="display:block;width:min(180px,18vw);height:1px;background:linear-gradient(90deg,rgba(18,33,27,.35),transparent)"></span>
+</div>
+
+<section id="carta" style="background:#1F3A2E;padding:clamp(64px,10vw,128px) 0;margin-top:clamp(40px,7vw,96px)">
+  <div style="max-width:1080px;margin:0 auto">
+    <div data-reveal style="text-align:center;margin-bottom:34px;padding:0 20px">
+      <p style="margin:0 0 14px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C9A227;font-weight:500">{{ menuHeading }}</p>
+      <h2 style="margin:0;font-family:Playfair Display,serif;font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1.1;color:#F5EFE6">La carta</h2>
+    </div>
+    <div style="position:relative;margin-bottom:clamp(28px,4vw,54px)">
+      <div role="tablist" aria-label="Secciones de la carta" data-noscrollbar style="display:flex;flex-wrap:{{ tabsWrap }};overflow-x:{{ tabsOverflow }};justify-content:{{ tabsJustify }};gap:10px;padding:0 clamp(20px,5vw,56px);scroll-snap-type:x proximity">
+        <sc-for list="{{ menuTabs }}" as="t" hint-placeholder-count="5">
+          <button type="button" role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.onClick }}" style="flex:none;scroll-snap-align:start;cursor:pointer;border-radius:999px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;min-height:44px;padding:0 20px;transition:all .3s;background:{{ t.bg }};color:{{ t.color }};border:1px solid {{ t.border }}">{{ t.label }}</button>
+        </sc-for>
+      </div>
+      <div aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:48px;pointer-events:none;display:{{ tabsFade }};background:linear-gradient(90deg,rgba(31,58,46,0),#1F3A2E)"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(18px,3vw,44px) clamp(36px,6vw,72px);padding:0 clamp(20px,5vw,56px)">
+      <sc-for list="{{ menuItems }}" as="d" hint-placeholder-count="6">
+        <div style="padding-bottom:16px;border-bottom:1px solid rgba(245,239,230,.1)">
+          <sc-if value="{{ d.suggested }}"><span class="proposal-tag">{{ d.tag }}</span></sc-if>
+          <div style="display:flex;align-items:baseline;gap:10px">
+            <h3 style="margin:0;font-family:Playfair Display,serif;font-weight:500;font-size:clamp(17px,1.7vw,21px);color:#F5EFE6;line-height:1.3">{{ d.name }}</h3>
+            <span style="flex:1;min-width:14px;height:1px;border-bottom:1px dotted rgba(245,239,230,.3);transform:translateY(-4px);display:{{ dottedDisplay }}"></span>
+            <span style="flex:{{ priceFlex }};text-align:right;font-size:clamp(15px,1.5vw,18px);color:#C9A227;font-family:Playfair Display,serif;white-space:nowrap">{{ d.price }}</span>
+          </div>
+          <p style="margin:6px 0 0;font-size:14px;line-height:1.6;color:rgba(245,239,230,.58);font-weight:300;max-width:46ch;text-wrap:pretty">{{ d.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin:clamp(28px,4vw,52px) 0 0;text-align:center;font-size:12px;color:rgba(245,239,230,.42);letter-spacing:.08em;padding:0 20px">10% IVA incluido en todos los precios.</p>
+  </div>
+</section>
+
+<section style="padding:clamp(64px,10vw,128px) 0;overflow:hidden">
+  <div data-reveal style="text-align:center;padding:0 clamp(20px,5vw,56px);margin-bottom:clamp(28px,4vw,54px)">
+    <p style="margin:0 0 14px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C9A227;font-weight:500">Prensa</p>
+    <h2 style="margin:0;font-family:Playfair Display,serif;font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1.1;color:#12211B">Dicen por ahí</h2>
+  </div>
+  <div style="max-width:1180px;margin:0 auto;padding:0 20px;overflow:hidden">
+    <div style="display:flex;gap:{{ pressGap }};transition:transform .7s cubic-bezier(.22,.61,.36,1);transform:translateX({{ pressShift }})">
+      <sc-for list="{{ pressCards }}" as="p" hint-placeholder-count="4">
+        <figure style="flex:none;width:{{ pressW }};background:#fff;border:1px solid rgba(18,33,27,.07);border-radius:16px;padding:clamp(24px,3vw,36px);margin:0;box-shadow:0 18px 40px -34px rgba(18,33,27,.6);display:flex;flex-direction:column;gap:14px">
+          <span aria-hidden="true" style="font-family:Playfair Display,serif;font-size:64px;line-height:.6;color:#C9A227">“</span>
+          <blockquote style="margin:0;font-family:Playfair Display,serif;font-style:italic;font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:#12211B;flex:1;text-wrap:pretty">{{ p.quote }}</blockquote>
+          <figcaption style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(18,33,27,.5);font-weight:500">{{ p.source }}</figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display:{{ pressArrows }};justify-content:center;gap:14px;margin-top:clamp(22px,3vw,38px)">
+    <button type="button" aria-label="Anterior" onClick="{{ pressPrev }}" style="width:46px;height:46px;border-radius:999px;border:1px solid rgba(18,33,27,.2);background:none;color:#12211B;cursor:pointer;font-size:16px;transition:all .3s" style-hover="background:#12211B;color:#F5EFE6">←</button>
+    <button type="button" aria-label="Siguiente" onClick="{{ pressNext }}" style="width:46px;height:46px;border-radius:999px;border:1px solid rgba(18,33,27,.2);background:none;color:#12211B;cursor:pointer;font-size:16px;transition:all .3s" style-hover="background:#12211B;color:#F5EFE6">→</button>
+  </div>
+  <div style="display:{{ pressDots }};justify-content:center;gap:6px;margin-top:22px">
+    <sc-for list="{{ pressDotList }}" as="p" hint-placeholder-count="6">
+      <button type="button" aria-label="{{ p.aria }}" onClick="{{ p.onClick }}" style="width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center">
+        <span style="display:block;width:{{ p.w }};height:7px;border-radius:999px;transition:all .3s;background:{{ p.bg }}"></span>
+      </button>
+    </sc-for>
+  </div>
+</section>
+
+<section style="padding:0 0 clamp(64px,10vw,128px)">
+  <div style="max-width:1180px;margin:0 auto">
+    <div data-reveal style="max-width:56ch;margin-bottom:clamp(26px,4vw,48px);padding:0 clamp(20px,5vw,56px)">
+      <p style="margin:0 0 14px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C9A227;font-weight:500">¿Nos acompañas?</p>
+      <h2 style="margin:0 0 18px;font-family:Playfair Display,serif;font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1.1;color:#12211B">Locos por las almas</h2>
+      <p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.75;color:rgba(18,33,27,.72);font-weight:300;text-wrap:pretty">Nuestro staff te hará desconectar del frenético ritmo de la ciudad para que la experiencia en Doña Luz sea algo más que pasar un buen rato. De sonrisa a sonrisa.</p>
+    </div>
+    <div data-noscrollbar style="display:{{ teamDisplay }};grid-template-columns:repeat(auto-fit,minmax(260px,1fr));overflow-x:{{ teamOverflow }};scroll-snap-type:x mandatory;gap:{{ teamGap }};padding:0 clamp(20px,5vw,56px)">
+      <div data-reveal style="flex:none;width:{{ teamW }};scroll-snap-align:center;overflow:hidden;border-radius:16px;background:#1F3A2E">
+        <img loading="lazy" src="./assets/equipo/escanciando.png" alt="Camarero escanciando una bebida en la azotea" style="width:100%;height:clamp(280px,32vw,420px);object-fit:cover;transition:transform 1.1s cubic-bezier(.22,.61,.36,1)" style-hover="transform:scale(1.07)">
+      </div>
+      <div data-reveal style="flex:none;width:{{ teamW }};scroll-snap-align:center;overflow:hidden;border-radius:16px;background:#1F3A2E">
+        <img loading="lazy" src="./assets/equipo/bandeja-gold.png" alt="Una camarera presenta una piña dorada" style="width:100%;height:clamp(280px,32vw,420px);object-fit:cover;transition:transform 1.1s cubic-bezier(.22,.61,.36,1)" style-hover="transform:scale(1.07)">
+      </div>
+      <div data-reveal style="flex:none;width:{{ teamW }};scroll-snap-align:center;overflow:hidden;border-radius:16px;background:#1F3A2E">
+        <img loading="lazy" src="./assets/equipo/pareja-mojito.png" alt="Dos integrantes del equipo preparan un mojito" style="width:100%;height:clamp(280px,32vw,420px);object-fit:cover;transition:transform 1.1s cubic-bezier(.22,.61,.36,1)" style-hover="transform:scale(1.07)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="eventos" style="background:#1F3A2E;padding:clamp(64px,10vw,128px) clamp(20px,5vw,56px)">
+  <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,5vw,64px);align-items:center">
+    <div data-reveal>
+      <p style="margin:0 0 14px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C9A227;font-weight:500">Privatizaciones</p>
+      <h2 style="margin:0 0 18px;font-family:Playfair Display,serif;font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1.1;color:#F5EFE6">Eventos con luz propia</h2>
+      <p style="margin:0 0 28px;font-size:clamp(16px,1.4vw,18px);line-height:1.75;color:rgba(245,239,230,.7);font-weight:300;max-width:44ch;text-wrap:pretty">Cumpleaños, cenas de empresa, presentaciones o simplemente una excusa para brindar. Privatizamos espacios con vistas de 360° sobre Madrid.</p>
+      <button type="button" onClick="{{ openEventChat }}" style="display:flex;width:{{ fullW }};justify-content:center;align-items:center;gap:11px;background:#25D366;color:#08301c;border:0;cursor:pointer;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;min-height:52px;padding:0 26px;border-radius:999px;transition:transform .3s,filter .3s" style-hover="transform:translateY(-2px);filter:brightness(1.08)">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.37Z"/></svg>
+        Consultar por WhatsApp
+      </button>
+    </div>
+    <div data-reveal style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;height:clamp(300px,40vw,470px)">
+      <img loading="lazy" src="./assets/eventos/evento-1.webp" alt="Invitados en la terraza de Doña Luz" style="grid-row:span 2;width:100%;height:100%;object-fit:cover;border-radius:16px">
+      <img loading="lazy" src="./assets/eventos/evento-2.webp" alt="Mesa de mezclas de un DJ" style="width:100%;height:100%;object-fit:cover;border-radius:16px">
+      <img loading="lazy" src="./assets/eventos/evento-3.webp" alt="Corte de jamón durante un evento" style="width:100%;height:100%;object-fit:cover;border-radius:16px">
+    </div>
+  </div>
+</section>
+
+<section id="reservar" style="padding:clamp(64px,10vw,128px) {{ resPadX }};background:linear-gradient(#F5EFE6,#EFE6D9)">
+  <div style="max-width:920px;margin:0 auto">
+    <div data-reveal style="text-align:center;margin-bottom:clamp(26px,4vw,46px);padding:0 {{ resInnerPad }}">
+      <p style="margin:0 0 14px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C9A227;font-weight:500">Demo · Sin reservas reales</p>
+      <h2 style="margin:0;font-family:Playfair Display,serif;font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1.1;color:#12211B">Consulta los horarios</h2>
+    </div>
+    <div style="background:#fff;border-radius:{{ resRadius }};box-shadow:{{ resShadow }};overflow:hidden">
+      <div style="display:flex;gap:0;padding:20px clamp(18px,3vw,36px);border-bottom:1px solid rgba(18,33,27,.08)">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="flex:none;width:26px;height:26px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;transition:all .4s;background:{{ st.bg }};color:{{ st.fg }};border:1px solid {{ st.border }}">{{ st.n }}</span>
+              <span style="flex:1;height:1px;background:{{ st.line }};transition:background .4s"></span>
+            </div>
+            <span style="font-size:{{ stepLabelSize }};letter-spacing:.1em;text-transform:uppercase;color:{{ st.labelColor }};transition:color .4s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ st.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="padding:clamp(22px,4vw,44px) {{ resBodyPad }}">
+        <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <h3 style="margin:0 0 8px;font-family:Playfair Display,serif;font-weight:400;font-size:clamp(24px,3vw,32px);color:#12211B">¿Cuántos sois?</h3>
+            <p style="margin:0 0 24px;font-size:14.5px;color:rgba(18,33,27,.55);font-weight:300">Elige el número de comensales para tu mesa en la azotea.</p>
+            <div style="display:{{ guestsDisplay }};grid-template-columns:repeat(4,1fr);flex-wrap:wrap;gap:10px">
+              <sc-for list="{{ guestOptions }}" as="g" hint-placeholder-count="9">
+                <button type="button" onClick="{{ g.onClick }}" style="cursor:pointer;min-width:{{ g.width }};min-height:52px;padding:0 14px;border-radius:12px;font-size:16px;font-weight:500;transition:all .25s;grid-column:{{ g.span }};background:{{ g.bg }};color:{{ g.color }};border:1px solid {{ g.border }}">{{ g.label }}</button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ bigGroup }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.32);border-radius:14px;padding:18px 20px;animation:dl-slidein .3s ease">
+                <p style="margin:0;flex:1;min-width:200px;font-size:14.5px;line-height:1.6;color:#12211B;font-weight:300">Para grupos grandes te atendemos por WhatsApp y armamos la mesa a medida.</p>
+                <button type="button" onClick="{{ openGroupChat }}" style="cursor:pointer;border:0;background:#25D366;color:#08301c;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;min-height:48px;padding:0 20px;border-radius:999px;width:{{ fullW }}">Escribir por WhatsApp</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <h3 style="margin:0 0 8px;font-family:Playfair Display,serif;font-weight:400;font-size:clamp(24px,3vw,32px);color:#12211B">¿Qué día os viene bien?</h3>
+            <p style="margin:0 0 22px;font-size:14.5px;color:rgba(18,33,27,.55);font-weight:300">{{ monthLabel }} · {{ guestsLabel }}</p>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:{{ calMax }}">
+              <sc-for list="{{ weekdayNames }}" as="w" hint-placeholder-count="7">
+                <span style="text-align:center;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(18,33,27,.4);padding-bottom:4px">{{ w.label }}</span>
+              </sc-for>
+              <sc-for list="{{ calendarCells }}" as="c" hint-placeholder-count="35">
+                <button type="button" disabled="{{ c.disabled }}" aria-label="{{ c.aria }}" onClick="{{ c.onClick }}" style="aspect-ratio:1;border-radius:10px;font-size:15px;font-weight:500;transition:all .2s;cursor:{{ c.cursor }};background:{{ c.bg }};color:{{ c.color }};border:1px solid {{ c.border }};text-decoration:{{ c.strike }};visibility:{{ c.vis }}">{{ c.day }}</button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:28px">
+                <p style="margin:0 0 12px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#C9A227;font-weight:500">Horarios de ejemplo</p>
+                <div style="display:{{ slotsDisplay }};grid-template-columns:repeat(3,1fr);flex-wrap:wrap;gap:9px">
+                  <sc-for list="{{ timeSlots }}" as="s" hint-placeholder-count="8">
+                    <button type="button" disabled="{{ s.disabled }}" onClick="{{ s.onClick }}" style="position:relative;cursor:{{ s.cursor }};min-height:52px;padding:8px 14px;border-radius:10px;font-size:15px;font-weight:500;transition:all .25s;background:{{ s.bg }};color:{{ s.color }};border:1px solid {{ s.border }};text-decoration:{{ s.strike }}">
+                      {{ s.label }}
+
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isStep3 }}">
+          <div style="text-align:center">
+            <h3 style="font:400 28px 'Playfair Display',serif;margin:0">Tu selección</h3>
+            <p>{{ summaryLine }}</p>
+            <p>Esta consulta es de prueba. No se ha reservado ninguna mesa.</p>
+          </div>
+        </sc-if>
+        <p role="alert" style="color:#923d20;margin:12px 0 0;text-align:center">{{ error }}</p>
+        <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:{{ navDir }};justify-content:space-between;align-items:center;gap:10px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(18,33,27,.08)">
+            <button type="button" onClick="{{ back }}" style="cursor:pointer;background:none;border:0;color:rgba(18,33,27,.55);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:0 4px;visibility:{{ backVis }}" style-hover="color:#12211B">← Atrás</button>
+            <button type="button" onClick="{{ next }}" style="cursor:pointer;width:{{ fullW }};border:0;background:#C9663B;color:#F5EFE6;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;min-height:54px;padding:0 30px;border-radius:999px;transition:background .3s,transform .3s;opacity:{{ nextOpacity }}" style-hover="background:#12211B;transform:translateY(-2px)">{{ nextLabel }}</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="padding:clamp(64px,10vw,128px) clamp(20px,5vw,56px)">
+  <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(30px,5vw,64px)">
+    <div data-reveal>
+      <p style="margin:0 0 14px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C9A227;font-weight:500">Cuándo</p>
+      <h2 style="margin:0 0 28px;font-family:Playfair Display,serif;font-weight:400;font-size:clamp(30px,4vw,50px);line-height:1.1;color:#12211B">Horarios</h2>
+      <div style="display:grid;grid-template-columns:{{ hoursCols }};gap:{{ hoursGap }}">
+        <div style="border-top:1px solid {{ hoursDivider }};padding-top:{{ hoursPad }}">
+          <button type="button" onClick="{{ toggleSummer }}" aria-expanded="{{ summerOpen }}" style="width:100%;display:flex;align-items:center;gap:11px;background:none;border:0;padding:0;min-height:{{ hoursBtnH }};cursor:{{ hoursCursor }};text-align:left;color:#12211B">
+            <img loading="lazy" src="./assets/iconos/simbolo-sol.png" alt="" style="width:26px">
+            <h3 style="margin:0;flex:1;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Horario verano</h3>
+            <span aria-hidden="true" style="display:{{ chevron }};font-size:13px;color:rgba(18,33,27,.45);transform:rotate({{ summerRot }});transition:transform .3s">▾</span>
+          </button>
+          <ul style="margin:14px 0 0;padding:0;list-style:none;display:{{ summerDisplay }};flex-direction:column;gap:9px">
+            <sc-for list="{{ summerHours }}" as="h" hint-placeholder-count="5">
+              <li style="font-size:15px;line-height:1.5;color:rgba(18,33,27,.7);font-weight:300">{{ h.label }}</li>
+            </sc-for>
+          </ul>
+        </div>
+        <div style="border-top:1px solid {{ hoursDivider }};padding-top:{{ hoursPad }}">
+          <button type="button" onClick="{{ toggleWinter }}" aria-expanded="{{ winterOpen }}" style="width:100%;display:flex;align-items:center;gap:11px;background:none;border:0;padding:0;min-height:{{ hoursBtnH }};cursor:{{ hoursCursor }};text-align:left;color:#12211B">
+            <img loading="lazy" src="./assets/iconos/simbolo-circulo.png" alt="" style="width:26px">
+            <h3 style="margin:0;flex:1;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Horario invierno</h3>
+            <span aria-hidden="true" style="display:{{ chevron }};font-size:13px;color:rgba(18,33,27,.45);transform:rotate({{ winterRot }});transition:transform .3s">▾</span>
+          </button>
+          <ul style="margin:14px 0 0;padding:0;list-style:none;display:{{ winterDisplay }};flex-direction:column;gap:9px">
+            <sc-for list="{{ winterHours }}" as="h" hint-placeholder-count="5">
+              <li style="font-size:15px;line-height:1.5;color:rgba(18,33,27,.7);font-weight:300">{{ h.label }}</li>
+            </sc-for>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div data-reveal style="border-radius:16px;overflow:hidden;background:#1F3A2E;color:#F5EFE6;display:flex;flex-direction:column">
+      <div style="position:relative;height:clamp(190px,24vw,260px);background:#163024;overflow:hidden">
+        <svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa esquemático del centro de Madrid con la ubicación de Doña Luz en calle Montera 10-12" style="display:block">
+          <rect width="400" height="240" fill="#163024"></rect>
+          <g stroke="rgba(245,239,230,.16)" stroke-width="1">
+            <path d="M0 60H400M0 130H400M0 190H400M70 0V240M160 0V240M255 0V240M330 0V240"></path>
+          </g>
+          <path d="M-20 200L120 60L200 118L320 -10" stroke="rgba(201,162,39,.5)" stroke-width="2.5" fill="none"></path>
+          <path d="M160 240L200 118" stroke="rgba(201,162,39,.35)" stroke-width="2" fill="none"></path>
+          <circle cx="200" cy="118" r="26" fill="rgba(201,102,59,.22)"></circle>
+          <circle cx="200" cy="118" r="8" fill="#C9663B"></circle>
+          <text x="216" y="112" fill="#F5EFE6" font-family="Jost, sans-serif" font-size="12" letter-spacing="1.4">MONTERA 10-12</text>
+          <text x="216" y="128" fill="rgba(245,239,230,.5)" font-family="Jost, sans-serif" font-size="10.5" letter-spacing="1.2">PUERTA DEL SOL · 90 m</text>
+        </svg>
+      </div>
+      <div style="padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px">
+        <p style="margin:0;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C9A227;font-weight:500">Dónde</p>
+        <p style="margin:0;font-family:Playfair Display,serif;font-size:clamp(22px,2.4vw,29px);line-height:1.25">Montera, 10-12. Azotea<br>28013 Madrid</p>
+        <p style="margin:0;font-size:15px;color:rgba(245,239,230,.68);font-weight:300;line-height:1.6">Tel. +34 91 731 67 57<br>Reservas y atención al cliente de 12:00 a 20:00, de lunes a domingo.</p>
+        <a href="#reservar" style="align-self:{{ mapBtnAlign }};text-align:center;width:{{ fullW }};margin-top:4px;border:1px solid rgba(245,239,230,.35);color:#F5EFE6;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:16px 22px;border-radius:999px;transition:all .3s" style-hover="background:#F5EFE6;color:#12211B">Reservar mesa</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#1F3A2E;color:#F5EFE6;padding:clamp(56px,8vw,100px) clamp(20px,5vw,56px) 0">
+  <div style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px">
+    <img loading="lazy" src="./assets/footer/logo-footer.png" alt="Doña Luz Madrid" style="width:clamp(150px,16vw,200px);height:auto">
+    <p style="margin:0;font-family:Playfair Display,serif;font-style:italic;font-size:clamp(19px,2.2vw,26px);line-height:1.5;color:rgba(245,239,230,.85);max-width:34ch;text-wrap:balance">La magia del sol, la luminosidad de las estrellas y el misterio de la luna, todo en un único lugar.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;font-size:15px;color:rgba(245,239,230,.72);font-weight:300">
+      <span>Montera, 10-12. Azotea — 28013 Madrid</span>
+      <a href="tel:+34917316757" style="color:rgba(245,239,230,.72)" style-hover="color:#F5EFE6">Tel. +34 91 731 67 57</a>
+    </div>
+    <p style="margin:0;font-size:14px;color:rgba(245,239,230,.5);font-weight:300">Reservas y atención al cliente de 12:00 a 20:00, de lunes a domingo</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+      <a href="#contacto" style="border:1px solid rgba(245,239,230,.3);color:#F5EFE6;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:14px 20px;border-radius:999px;transition:all .3s" style-hover="background:#F5EFE6;color:#12211B">@donaluz_madrid</a>
+      <a href="#contacto" style="border:1px solid rgba(245,239,230,.3);color:#F5EFE6;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:14px 20px;border-radius:999px;transition:all .3s" style-hover="background:#F5EFE6;color:#12211B">Facebook</a>
+    </div>
+    <p style="margin:0;font-family:Playfair Display,serif;font-size:clamp(20px,2.6vw,30px);color:#C9A227;letter-spacing:.02em">#donaluz_madrid</p>
+    <div style="width:100%;margin-top:18px;border-top:1px solid rgba(245,239,230,.14);padding:20px 0 {{ footerPadB }};display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;font-size:12px;color:rgba(245,239,230,.45)">
+      <span>© 2026 Doña Luz Madrid</span>
+      <a href="#contacto" style="color:rgba(245,239,230,.45)" style-hover="color:#F5EFE6">Política de privacidad</a>
+      <a href="#contacto" style="color:rgba(245,239,230,.45)" style-hover="color:#F5EFE6">Política de cookies</a>
+      <a href="#contacto" style="color:rgba(245,239,230,.45)" style-hover="color:#F5EFE6">Aviso legal</a>
+    </div>
+  </div>
+</footer>
+
+<sc-if value="{{ bubbleOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;right:clamp(16px,3vw,26px);bottom:calc(clamp(16px,3vw,26px) + 76px);z-index:90;max-width:250px;background:#fff;border-radius:14px 14px 4px 14px;box-shadow:0 16px 40px -18px rgba(18,33,27,.55);padding:14px 34px 14px 16px;animation:dl-slidein .35s ease">
+    <button type="button" aria-label="Descartar" onClick="{{ dismissBubble }}" style="position:absolute;top:2px;right:2px;width:34px;height:34px;background:none;border:0;color:rgba(18,33,27,.4);font-size:16px;cursor:pointer;line-height:1">×</button>
+    <p style="margin:0;font-size:14px;line-height:1.5;color:#12211B;cursor:pointer" onClick="{{ openChat }}">¡Hola! ¿Te ayudo a encontrar mesa? 🌅</p>
+  </div>
+</sc-if>
+
+<sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Chat de WhatsApp con Doña Luz" style="position:fixed;z-index:98;right:{{ chatRight }};bottom:{{ chatBottom }};left:{{ chatLeft }};top:{{ chatTop }};width:{{ chatW }};height:{{ chatH }};max-height:{{ chatMaxH }};background:#fff;border-radius:{{ chatRadius }};box-shadow:0 30px 70px -20px rgba(18,33,27,.6);display:flex;flex-direction:column;overflow:hidden;animation:dl-slidein .28s ease">
+    <div style="flex:none;background:#075E54;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px">
+      <button type="button" aria-label="Cerrar chat" onClick="{{ closeChat }}" style="display:{{ chatBack }};align-items:center;justify-content:center;width:36px;height:36px;flex:none;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:0">←</button>
+      <span style="flex:none;width:42px;height:42px;border-radius:999px;background:#F5EFE6;display:flex;align-items:center;justify-content:center;overflow:hidden">
+        <img src="./assets/iconos/simbolo-sol.png" alt="" style="width:26px">
+      </span>
+      <div style="flex:1;min-width:0">
+        <p style="margin:0;font-size:15px;font-weight:500">Doña Luz — Reservas</p>
+        <p style="margin:2px 0 0;font-size:12px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:999px;background:#25D366;display:inline-block"></span>En línea · responde en minutos</p>
+      </div>
+      <button type="button" aria-label="Cerrar chat" onClick="{{ closeChat }}" style="display:{{ chatClose }};background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:4px 6px">×</button>
+    </div>
+    <div ref="{{ chatBodyRef }}" style="flex:1;min-height:0;overflow-y:auto;background:#ECE5DD;padding:16px 14px;display:flex;flex-direction:column;gap:9px">
+      <sc-for list="{{ messages }}" as="m" hint-placeholder-count="2">
+        <div style="display:flex;justify-content:{{ m.align }}">
+          <div style="max-width:80%;background:{{ m.bg }};border-radius:{{ m.radius }};padding:9px 12px 7px;box-shadow:0 1px 1px rgba(0,0,0,.09)">
+            <p style="margin:0;font-size:14.5px;line-height:1.5;color:#111b21;white-space:pre-line">{{ m.text }}</p>
+            <p style="margin:3px 0 0;text-align:right;font-size:10.5px;color:rgba(17,27,33,.45);display:flex;justify-content:flex-end;align-items:center;gap:4px">{{ m.time }}<span style="color:#53BDEB;font-size:11px">{{ m.tick }}</span></p>
+          </div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:flex-start">
+          <div style="background:#fff;border-radius:10px 10px 10px 2px;padding:13px 14px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.09)">
+            <span style="width:6px;height:6px;border-radius:999px;background:#667781;animation:dl-dot 1.2s infinite"></span>
+            <span style="width:6px;height:6px;border-radius:999px;background:#667781;animation:dl-dot 1.2s .2s infinite"></span>
+            <span style="width:6px;height:6px;border-radius:999px;background:#667781;animation:dl-dot 1.2s .4s infinite"></span>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ showActionBtn }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:flex-start">
+          <button type="button" onClick="{{ actionBtnClick }}" style="cursor:pointer;background:#fff;border:1px solid rgba(37,211,102,.5);color:#075E54;font-size:13.5px;font-weight:500;min-height:44px;padding:0 16px;border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.09)">{{ actionBtnLabel }}</button>
+        </div>
+      </sc-if>
+    </div>
+    <sc-if value="{{ showQuick }}" hint-placeholder-val="{{ true }}">
+      <div data-noscrollbar style="flex:none;background:#ECE5DD;padding:0 14px 10px;display:flex;flex-wrap:{{ quickWrap }};overflow-x:{{ quickOverflow }};gap:7px">
+        <sc-for list="{{ quickReplies }}" as="q" hint-placeholder-count="3">
+          <button type="button" onClick="{{ q.onClick }}" style="flex:none;cursor:pointer;background:rgba(255,255,255,.9);border:1px solid rgba(7,94,84,.25);color:#075E54;font-size:13px;font-weight:500;min-height:40px;padding:0 14px;border-radius:999px;white-space:nowrap">{{ q.label }}</button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div style="flex:none;background:#F0F2F5;padding:9px 10px;display:flex;align-items:center;gap:8px">
+      <input type="text" value="{{ chatInput }}" onChange="{{ setChatInput }}" onKeyDown="{{ chatKeyDown }}" placeholder="Escribí tu mensaje…" aria-label="Mensaje" style="flex:1;min-width:0;border:0;border-radius:999px;height:44px;padding:0 15px;font-size:16px;background:#fff;color:#111b21">
+      <button type="button" aria-label="Enviar" onClick="{{ sendChat }}" style="flex:none;width:44px;height:44px;border-radius:999px;border:0;background:#25D366;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+    <p style="margin:0;flex:none;background:#F0F2F5;text-align:center;font-size:10px;color:rgba(17,27,33,.38);padding:0 0 calc(8px + env(safe-area-inset-bottom))">Simulación · Sin envío a WABA Nodo</p>
+  </div>
+</sc-if>
+
+<button type="button" aria-label="Abrir chat de WhatsApp" onClick="{{ toggleChat }}" style="position:fixed;right:clamp(16px,3vw,26px);bottom:clamp(16px,3vw,26px);z-index:96;width:62px;height:62px;border-radius:999px;border:0;background:#25D366;color:#fff;cursor:pointer;display:{{ fabDisplay }};align-items:center;justify-content:center;animation:dl-pulse 3.6s ease-in-out infinite;transition:transform .3s" style-hover="transform:scale(1.06)">
+  <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.37Z"/></svg>
+</button>
+
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:97;display:{{ barDisplay }};background:#F5EFE6;border-top:1px solid rgba(18,33,27,.1);box-shadow:0 -6px 24px -14px rgba(18,33,27,.5);padding-bottom:env(safe-area-inset-bottom)">
+  <a href="#reservar" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:64px;background:#C9663B;color:#F5EFE6;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Reservar</a>
+  <button type="button" onClick="{{ openChat }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:64px;border:0;background:#25D366;color:#08301c;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;cursor:pointer">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.37Z"/></svg>
+    WhatsApp
+  </button>
+</div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;bubbleDelay&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:8,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:2,&quot;max&quot;:30,&quot;unit&quot;:&quot;s&quot;,&quot;section&quot;:&quot;WhatsApp&quot;},&quot;pressAutoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prensa&quot;}}">
+const MENU = {
+  picar: { label: 'Para picar', items: [
+    { id: 'nachos', name: 'Nachos DoñaLuz', desc: 'Guacamole, jalapeños, pico de gallo y ternera mechada.', price: '19,50 €' },
+    { id: 'chicharron', name: 'Chicharrón de mar', desc: 'Calamares fritos con verduras a la parrilla y mayonesa de cilantro y maracuyá.', price: '16,90 €' },
+    { id: 'fresas', name: 'Ensalada verde con queso y fresas', desc: 'Canónigos, pepino, queso fresco, rabanito y vinagreta de fresa.', price: '18,50 €' },
+    { id: 'tomates', name: 'Ensalada de dos tomates', desc: 'Dos variedades de temporada, ventresca de atún y aguacate.', price: '18,90 €' }
+  ]},
+  ceviches: { label: 'Ceviches y causas', items: [
+    { id: 'corvina', name: 'Ceviche de corvina DoñaLuz 🌶️', desc: 'Corvina fresca marinada en leche de tigre con nuestro toque personal. Lima en Madrid.', price: '18,50 €' },
+    { id: 'causa', name: 'Causa de pollo', desc: 'El clásico peruano con nuestro twist: papa amarilla, pollo y ají.', price: '13,90 €' },
+    { id: 'mejillones', name: 'Mejillones a la Chalaca', desc: 'Cebolla morada, cilantro, maíz y rocoto, marinados en limón.', price: '17,90 €' },
+    { id: 'pulpo', name: 'Falso ceviche de pulpo y langostinos', desc: 'Pulpo, langostinos, mango y chips de plátano.', price: '17,50 €' }
+  ]},
+  tacos: { label: 'Tacos', items: [
+    { id: 'pastor', name: 'Tacos al pastor DoñaLuz 🌶️', desc: 'Cerdo marinado, piña y sabor de taquería auténtica.', price: '15,50 €' },
+    { id: 'langostinos', name: 'Tacos de langostinos 🌶️', desc: 'Ajo-perejil, col china, cebolla encurtida y mayonesa de chipotle.', price: '15,50 €' },
+    { name: 'Nachos DoñaLuz', desc: 'Guacamole, jalapeños, pico de gallo y ternera mechada.', price: '19,50 €' }
+  ]},
+  parrilla: { label: 'De la parrilla', items: [
+    { id: 'pollo', name: 'Pollo parrillero DoñaLuz', desc: 'A la brasa con patatas baby y marinado secreto.', price: '19,50 €' },
+    { id: 'cubano', name: 'Sándwich cubano', desc: 'Pan de cristal, cerdo marinado, jamón, queso, pepinillos y mostaza.', price: '15,90 €' },
+    { name: 'Poke bowl Nikkei', desc: 'Quinoa, pollo glaseado, piña, wakame, edamame y mayonesa de aguacate.', price: '14,90 €' },
+    { name: 'Chicharrón de mar', desc: 'Calamares fritos con verduras a la parrilla y mayonesa de cilantro y maracuyá.', price: '16,90 €' }
+  ]},
+  cocteleria: { label: 'Coctelería', items: [
+    { id: 'mojito', name: 'Mojito Doña Luz', desc: 'Nuestro mojito con piña fresca.', price: '13 €' },
+    { id: 'sour', name: 'Doñaluz Sour', desc: 'Pisco con fruta de la pasión. Ácido y tropical en equilibrio perfecto.', price: '13 €' },
+    { id: 'punch', name: 'Pisco Punch', desc: 'Pisco 1615, piña, limón y soda. Un clásico californiano del siglo XIX.', price: '13 €' },
+    { id: 'spritz', name: 'Doñaluz Spritz', desc: 'Nuestra variación con limoncello. Alma italiana con un toque dulce.', price: '9 €' },
+    { id: 'hugo', name: 'Hugo Spritz', desc: 'Prosecco, licor de saúco, hierbabuena y soda. Fresco y floral.', price: '9 €' },
+    { id: 'berry', name: 'Berrylush (sin alcohol)', desc: 'Limonada de frutos rojos con albahaca fresca.', price: '9 €' },
+    { id: 'coco', name: 'Cocolicius (sin alcohol)', desc: 'Explosión tropical de coco y jengibre.', price: '9 €' }
+  ]}
+};
+
+const byId = new Map(Object.values(MENU).flatMap(category => category.items).filter(item=>item.id).map(item=>[item.id,item]));
+
+const PRESS = [
+  { quote: 'Doña Luz se ha convertido ya en uno de los sky rooftop imprescindibles de Madrid.', source: 'elle.com' },
+  { quote: 'Uno siente que Madrid ha quedado muy lejos cuando traspasa su umbral.', source: 'traveler.es' },
+  { quote: 'Es perfecta para pulsar el botón de stop y disfrutar del atardecer del skyline de Madrid.', source: 'marie-claire.es' },
+  { quote: 'La chica nueva de la clase que todos quieren conocer.', source: 'cocinillas.elespañol.com' },
+  { quote: 'Un oasis en pleno bullicio del centro.', source: 'elconfidencial.com' },
+  { quote: 'De Madrid al cielo: la azotea con las mejores vistas de la capital.', source: 'invertia.com' }
+];
+
+const NAV = [
+  { href: '#donaluz', label: 'Doña Luz' },
+  { href: '#carta', label: 'Carta' },
+  { href: '#cocteleria', label: 'Coctelería' },
+  { href: '#eventos', label: 'Eventos' },
+  { href: '#contacto', label: 'Contacto' }
+];
+
+const MONTHS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DAYNAMES = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+
+class Component extends DCLogic {
+  state = {
+    scrolled: false, pastHero: false, menuOpen: false, w: 1440,
+    tab: 'ceviches', press: 0,
+    step: 1, guests: 0, day: 0, time: '', error: '',
+
+
+    summerOpen: true, winterOpen: false,
+    chatOpen: false, bubbleOpen: false, bubbleDismissed: false,
+    typing: false, chatInput: '',
+    messages: [{ id: 1, from: 'them', text: '¡Hola! 👋 Soy el asistente de Doña Luz. Puedo ayudarte con reservas, la carta o eventos privados. ¿Qué necesitás?', time: this.now() }],
+    action: null
+  };
+
+  now() {
+    const d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  isMobile() { return this.state.w < 768; }
+
+  componentDidMount() {
+    this.onScroll = () => {
+      const s = window.scrollY > 60;
+      const pastHero = document.getElementById('top').getBoundingClientRect().bottom < window.innerHeight - 80;
+      if (s !== this.state.scrolled || pastHero !== this.state.pastHero) this.setState({ scrolled: s, pastHero });
+    };
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onResize);
+    this.onResize();
+    this.onProposal = event => {
+      const inHero=window.scrollY<document.getElementById('top').offsetHeight;
+      this.setState({proposal:event.detail,...(inHero?{tab:'propuesta'}:{})});
+      if(inHero) document.querySelector('#carta [role=tablist]').scrollLeft=0;
+    };
+    document.addEventListener('rooftop:proposal',this.onProposal);
+    this.setState({proposal:document.getElementById('top').proposal,tab:'propuesta'});
+    this.onRoute = () => {
+      const hash = location.hash;
+      if (hash === '#cocteleria' || hash === '#carta' || hash === '#propuesta') {
+        this.setState({tab:hash === '#cocteleria' ? 'cocteleria' : 'propuesta', menuOpen:false});
+        requestAnimationFrame(() => {
+          const tab = document.querySelector('#carta [aria-selected="true"]');
+          if (tab) {
+            tab.parentElement.scrollLeft = tab.offsetLeft - 20;
+            tab.focus({preventScroll:true});
+          }
+          this.scrollTo('carta');
+        });
+      }
+    };
+    this.onLink = event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.metaKey || event.ctrlKey) return;
+      const hash = link.getAttribute('href');
+      if (hash === '#cocteleria' || hash === '#carta' || hash === '#propuesta') {
+        event.preventDefault();
+        if (hash !== location.hash) history.pushState(null, '', hash);
+        this.onRoute();
+      }
+      if(hash === '#reservar' && link.classList.contains('primary') && !link.hasAttribute('data-date')) {
+        this.setState({guests: 0, step: 1, day: 0, time:'', error:''});
+      }
+      if(hash === '#reservar' && link.hasAttribute('data-date')) {
+        this.setState({guests: 2, step: 2, day: 0, time:'', error:''});
+      }
+    };
+    window.addEventListener('hashchange',this.onRoute);
+    document.addEventListener('click',this.onLink);
+    this.onRoute();
+    this.pressTimer = setInterval(() => {
+      if (this.props.pressAutoplay === false) return;
+      this.setState(s => ({ press: (s.press + 1) % PRESS.length }));
+    }, 5200);
+    this.io = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'none';
+          this.io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    this.scan = setInterval(() => {
+      document.querySelectorAll('[data-reveal]:not([data-seen])').forEach((el, i) => {
+        el.setAttribute('data-seen', '1');
+        el.style.transitionDelay = (i % 4) * 90 + 'ms';
+        this.io.observe(el);
+      });
+    }, 400);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('hashchange',this.onRoute);
+    document.removeEventListener('rooftop:proposal',this.onProposal);
+    document.removeEventListener('click',this.onLink); clearInterval(this.pressTimer);
+    clearInterval(this.scan);
+    if (this.io) this.io.disconnect();
+  }
+
+  scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth' });
+  }
+
+  openChat(preset) {
+    this.setState({ chatOpen: true, menuOpen: false, bubbleOpen: false, bubbleDismissed: true });
+    if (preset) setTimeout(() => this.userSays(preset), 250);
+  }
+
+  userSays(text) {
+    const id = Date.now();
+    this.setState(s => ({
+      messages: s.messages.concat([{ id, from: 'me', text, time: this.now() }]),
+      chatInput: '', typing: true, action: null
+    }));
+    this.scrollChat();
+    setTimeout(() => {
+      const r = this.reply(text);
+      this.setState(s => ({
+        typing: false,
+        messages: s.messages.concat([{ id: id + 1, from: 'them', text: r.text, time: this.now() }]),
+        action: r.action || null
+      }));
+      this.scrollChat();
+    }, 1500);
+  }
+
+  reply(text) {
+    const t = text.toLowerCase();
+    if (t.includes('reserv')) return { text: '¡Genial! ¿Para cuántas personas y qué día? También podés usar nuestro reservador online 👇', action: { label: 'Abrir el reservador', target: 'reservar' } };
+    if (t.includes('carta')) return { text: 'Tenemos cocina latina con alma peruana, mexicana y madrileña 🌶️ Nuestro ceviche de corvina y los tacos al pastor son los más pedidos. ¿Querés que te pase la carta completa?', action: { label: 'Ver la carta', target: 'carta' } };
+    if (t.includes('evento')) return { text: 'Privatizamos la azotea para cumpleaños, cenas de empresa y presentaciones 🎉 ¿Para qué fecha y cuántas personas serían?' };
+    return { text: '¡Gracias por escribir! Puedo ayudarte con tres cosas: reservar mesa, contarte la carta o armar un evento privado. ¿Con cuál seguimos?' };
+  }
+
+  scrollChat() {
+    setTimeout(() => {
+      const el = this.chatBody;
+      if (el) el.scrollTop = el.scrollHeight;
+    }, 60);
+  }
+
+  buildCalendar() {
+    const [y, month, today] = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Madrid'}).format(new Date()).split('-').map(Number);
+    const m = month - 1;
+    const pad = (new Date(y, m, 1).getDay() + 6) % 7;
+    const total = new Date(y, m + 1, 0).getDate();
+    const full = [today + 4, today + 9, today + 16].filter(d => d <= total);
+    const cells = [];
+    for (let i = 0; i < pad; i++) cells.push({ blank: true, key: 'b' + i });
+    for (let d = 1; d <= total; d++) {
+      cells.push({ blank: false, day: d, past: d < today, full: full.indexOf(d) > -1, date: new Date(y, m, d) });
+    }
+    return { cells, y, m, label: MONTHS[m].charAt(0).toUpperCase() + MONTHS[m].slice(1) + ' ' + y };
+  }
+
+  slotsFor(date) {
+    const wd = date.getDay();
+    let base;
+    if (wd === 0 || wd === 6) base = ['13:00', '14:00', '15:00', '18:00', '19:00', '20:00', '20:30', '21:00', '22:00', '23:00'];
+    else if (wd === 5) base = ['14:00', '15:00', '18:00', '19:00', '20:00', '20:30', '21:00', '22:00', '23:00'];
+    else base = ['18:00', '18:30', '19:00', '20:00', '20:30', '21:00', '22:00', '22:30'];
+    return base.map((t, i) => ({ t, gone: (date.getDate() + i) % 7 === 0 }));
+  }
+
+  validate() {
+    const s = this.state;
+    if (s.step === 1) { if (!s.guests) return 'Elige cuántos sois para continuar.'; }
+    if (s.step === 2) { if (!s.day) return 'Elige un día disponible.'; if (!s.time) return 'Elige un horario.'; }
+    return '';
+  }
+
+  fmtDate() {
+    const c = this.buildCalendar();
+    if (!this.state.day) return '';
+    const d = new Date(c.y, c.m, this.state.day);
+    return DAYNAMES[d.getDay()] + ' ' + this.state.day + ' de ' + MONTHS[c.m];
+  }
+
+
+
+  stepJump() { if (this.isMobile()) setTimeout(() => this.scrollTo('reservar'), 40); }
+
+  renderVals() {
+    const s = this.state;
+    const mob = s.w < 768;
+    const dark = !s.scrolled;
+    const cal = this.buildCalendar();
+    const selDate = s.day ? new Date(cal.y, cal.m, s.day) : null;
+    const pressGap = mob ? 12 : Math.min(28, Math.max(18, s.w * 0.024));
+    const pressCardW = mob ? Math.max(220, s.w - 40) : Math.min(368, Math.max(260, s.w * 0.32));
+    const menu = s.proposal ? {
+      propuesta:{label:'Nuestra propuesta',items:s.proposal.ids.map(id=>byId.get(id))}, ...MENU
+    } : MENU;
+    const stepMeta = [[1, 'Comensales'], [2, mob ? 'Fecha' : 'Fecha y hora'], [3, 'Resumen']];
+
+    return {
+      // header + nav
+      headerBg: dark ? 'transparent' : 'rgba(245,239,230,.96)',
+      headerShadow: dark ? 'none' : '0 1px 24px -8px rgba(18,33,27,.35)',
+      headerPad: mob ? '12px' : dark ? '22px' : '13px',
+      logoLight: dark ? 1 : 0,
+      logoDark: dark ? 0 : 1,
+      logoH: mob ? '40px' : dark ? '56px' : '44px',
+      navColor: dark ? '#F5EFE6' : '#12211B',
+      navDisplay: s.w < 900 ? 'none' : 'flex',
+      burgerDisplay: s.w < 900 ? 'flex' : 'none',
+      headerCta: 'inline-block',
+      menuOpen: s.menuOpen,
+      navLinks: NAV.map((l, i) => ({ key: l.href, href: l.href, label: l.label, delay: (i * 55) + 'ms' })),
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+
+      // shared responsive helpers
+      stackDir: mob ? 'column' : 'row',
+      fullW: mob ? '100%' : 'auto',
+      heroMinH: mob ? '540px' : '620px',
+      heroBtnsMax: mob ? '340px' : 'none',
+      scrollCue: mob ? 'none' : 'flex',
+      fabDisplay: mob || !s.pastHero ? 'none' : 'flex',
+      barDisplay: mob && s.pastHero ? 'flex' : 'none',
+      footerPadB: mob ? '96px' : '26px',
+
+      // carta
+      tabsWrap: mob ? 'nowrap' : 'wrap',
+      tabsOverflow: mob ? 'auto' : 'visible',
+      tabsJustify: mob ? 'flex-start' : 'center',
+      tabsFade: mob ? 'block' : 'none',
+      dottedDisplay: mob ? 'none' : 'block',
+      priceFlex: mob ? '1' : 'none',
+      menuHeading: s.tab==='propuesta' && s.proposal ? s.proposal.title : 'Cocina latina en la azotea',
+      menuTabs: Object.keys(menu).map(k => ({
+        key: k, label: menu[k].label, selected: s.tab === k,
+        bg: s.tab === k ? '#C9663B' : 'transparent',
+        color: s.tab === k ? '#F5EFE6' : 'rgba(245,239,230,.7)',
+        border: s.tab === k ? '#C9663B' : 'rgba(245,239,230,.25)',
+        onClick: () => {
+          this.setState({tab:k});
+          requestAnimationFrame(()=>{
+            const tab=document.querySelector('#carta [aria-selected="true"]');
+            if(tab) tab.parentElement.scrollLeft=tab.offsetLeft-20;
+          });
+        }
+      })),
+      menuItems: menu[s.tab].items.map((d,i)=>({
+        ...d, key:s.tab+i, suggested:s.tab==='propuesta',
+        tag:s.tab==='propuesta'? (MENU.cocteleria.items.includes(d)?'Para beber':'Para comer') : ''
+      })),
+
+      // prensa
+      pressCards: PRESS.map((p, i) => ({ key: i, quote: '“' + p.quote + '”', source: p.source })),
+      pressW: pressCardW + 'px',
+      pressGap: pressGap + 'px',
+      pressShift: '-' + (s.press * (pressCardW + pressGap)) + 'px',
+      pressArrows: mob ? 'none' : 'flex',
+      pressDots: mob ? 'flex' : 'none',
+      pressDotList: PRESS.map((p, i) => ({
+        key: i, aria: 'Ir a la cita ' + (i + 1),
+        w: s.press === i ? '22px' : '7px',
+        bg: s.press === i ? '#C9663B' : 'rgba(18,33,27,.22)',
+        onClick: () => this.setState({ press: i })
+      })),
+      pressPrev: () => this.setState(st => ({ press: (st.press - 1 + PRESS.length) % PRESS.length })),
+      pressNext: () => this.setState(st => ({ press: (st.press + 1) % PRESS.length })),
+
+      // equipo
+      teamDisplay: mob ? 'flex' : 'grid',
+      teamOverflow: mob ? 'auto' : 'visible',
+      teamGap: mob ? '12px' : 'clamp(14px,2vw,22px)',
+      teamW: mob ? '75vw' : 'auto',
+
+      openEventChat: () => this.openChat('Hola, quiero consultar por un evento privado en la azotea.'),
+      openGroupChat: () => this.openChat('Hola, somos un grupo de más de 8 personas y queremos reservar.'),
+
+      // simulador
+      resPadX: mob ? '0px' : 'clamp(20px,5vw,56px)',
+      resInnerPad: mob ? '20px' : '0px',
+      resBodyPad: mob ? '20px' : 'clamp(22px,4vw,44px)',
+      resRadius: mob ? '0px' : '20px',
+      resShadow: mob ? 'none' : '0 40px 90px -50px rgba(18,33,27,.55),0 2px 6px rgba(18,33,27,.04)',
+      stepLabelSize: mob ? '9.5px' : '11px',
+      guestsDisplay: mob ? 'grid' : 'flex',
+      slotsDisplay: mob ? 'grid' : 'flex',
+      calMax: mob ? '100%' : '460px',
+      navDir: mob ? 'column-reverse' : 'row',
+      steps: stepMeta.map(([n, label]) => ({
+        key: n, n, label,
+        bg: s.step > n ? '#1F3A2E' : s.step === n ? '#C9663B' : 'transparent',
+        fg: s.step >= n ? '#F5EFE6' : 'rgba(18,33,27,.4)',
+        border: s.step >= n ? 'transparent' : 'rgba(18,33,27,.2)',
+        line: s.step > n ? '#1F3A2E' : 'rgba(18,33,27,.12)',
+        labelColor: s.step === n ? '#12211B' : 'rgba(18,33,27,.42)'
+      })),
+      isStep1: s.step === 1, isStep2: s.step === 2, isStep3: s.step === 3,
+      guestOptions: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => {
+        const big = n === 9, val = big ? 9 : n, on = s.guests === val;
+        return {
+          key: n, label: big ? '+8 (grupos)' : String(n),
+          width: big && !mob ? '120px' : '54px',
+          span: big && mob ? 'span 4' : 'auto',
+          bg: on ? '#12211B' : '#FBF8F3', color: on ? '#F5EFE6' : '#12211B',
+          border: on ? '#12211B' : 'rgba(18,33,27,.14)',
+          onClick: () => this.setState({ guests: val, error: '' })
+        };
+      }),
+      bigGroup: s.guests === 9,
+      monthLabel: cal.label, guestsLabel: s.guests === 1 ? '1 persona' : (s.guests === 9 ? 'Más de 8' : s.guests) + ' personas',
+      weekdayNames: ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((l, i) => ({ key: i, label: l })),
+      calendarCells: cal.cells.map(c => {
+        if (c.blank) return { key: c.key, vis: 'hidden', day: '', disabled: true, cursor: 'default', bg: 'transparent', color: 'transparent', border: 'transparent', strike: 'none', aria: '', onClick: () => {} };
+        const on = s.day === c.day, off = c.past || c.full;
+        return {
+          key: 'd' + c.day, vis: 'visible', day: c.day, disabled: off,
+          aria: c.full ? c.day + ' completo' : String(c.day),
+          cursor: off ? 'not-allowed' : 'pointer',
+          bg: on ? '#C9663B' : off ? 'transparent' : '#FBF8F3',
+          color: on ? '#F5EFE6' : off ? 'rgba(18,33,27,.28)' : '#12211B',
+          border: on ? '#C9663B' : off ? 'transparent' : 'rgba(18,33,27,.12)',
+          strike: c.full ? 'line-through' : 'none',
+          onClick: () => this.setState({ day: c.day, time: '', error: '' })
+        };
+      }),
+      hasDate: !!s.day,
+      timeSlots: selDate ? this.slotsFor(selDate).map(o => {
+        const on = s.time === o.t;
+        return {
+          key: o.t, label: o.t, disabled: o.gone,
+          cursor: o.gone ? 'not-allowed' : 'pointer',
+          bg: on ? '#12211B' : o.gone ? 'transparent' : '#FBF8F3',
+          color: on ? '#F5EFE6' : o.gone ? 'rgba(18,33,27,.3)' : '#12211B',
+          border: on ? '#12211B' : o.gone ? 'rgba(18,33,27,.1)' : 'rgba(18,33,27,.14)',
+          strike: o.gone ? 'line-through' : 'none',
+
+          onClick: () => this.setState({ time: o.t, error: '' })
+        };
+      }) : [],
+      summaryLine: (s.guests === 9 ? 'Más de 8' : s.guests) + (s.guests === 1 ? ' comensal · ' : ' comensales · ') + this.fmtDate() + ' · ' + s.time,
+      error: s.error,
+      showNav: true,
+      backVis: s.step > 1 ? 'visible' : 'hidden',
+      nextLabel: ['','Ver fechas','Ver selección','Nueva consulta'][s.step],
+      nextOpacity: this.validate() ? 0.55 : 1,
+      back: () => { this.setState(st => ({ step: Math.max(1, st.step - 1), error: '' })); this.stepJump(); },
+      next: () => {
+        const err = this.validate();
+        if (err) return this.setState({ error: err });
+        if (s.step === 3) this.setState({step:1, guests:0, day:0, time:'', error:''});
+        else this.setState(st => ({ step: st.step + 1, error: '' }));
+        this.stepJump();
+      },
+
+      // horarios
+      hoursCols: mob ? '1fr' : 'repeat(auto-fit,minmax(230px,1fr))',
+      hoursGap: mob ? '0px' : '26px',
+      hoursDivider: mob ? 'rgba(18,33,27,.12)' : 'transparent',
+      hoursPad: mob ? '18px' : '0px',
+      hoursBtnH: mob ? '44px' : '0px',
+      hoursCursor: mob ? 'pointer' : 'default',
+      chevron: mob ? 'block' : 'none',
+      summerOpen: s.summerOpen, winterOpen: s.winterOpen,
+      summerDisplay: !mob || s.summerOpen ? 'flex' : 'none',
+      winterDisplay: !mob || s.winterOpen ? 'flex' : 'none',
+      summerRot: mob && s.summerOpen ? '180deg' : '0deg',
+      winterRot: mob && s.winterOpen ? '180deg' : '0deg',
+      toggleSummer: () => { if (mob) this.setState(st => ({ summerOpen: !st.summerOpen })); },
+      toggleWinter: () => { if (mob) this.setState(st => ({ winterOpen: !st.winterOpen })); },
+      mapBtnAlign: mob ? 'stretch' : 'flex-start',
+      winterHours: ['Lunes a jueves de 18:00 a 24:00', 'Viernes de 14:00 a 01:00', 'Sábados de 13:00 a 01:00', 'Domingos de 13:00 a 24:00', 'Festivos de 14:00 a 24:00'].map((l, i) => ({ key: i, label: l })),
+      summerHours: ['Lunes a jueves de 18:00 a 01:00', 'Viernes de 14:00 a 02:00', 'Sábados de 13:00 a 02:00', 'Domingos de 13:00 a 24:00', 'Festivos de 14:00 a 24:00'].map((l, i) => ({ key: i, label: l })),
+
+      // chat
+      bubbleOpen: s.bubbleOpen && !s.chatOpen && !mob,
+      dismissBubble: () => this.setState({ bubbleOpen: false, bubbleDismissed: true }),
+      chatOpen: s.chatOpen,
+      openChat: () => this.openChat(),
+      closeChat: () => this.setState({ chatOpen: false }),
+      toggleChat: () => (s.chatOpen ? this.setState({ chatOpen: false }) : this.openChat()),
+      chatW: mob ? 'auto' : '360px',
+      chatH: mob ? 'auto' : '480px',
+      chatMaxH: mob ? 'none' : 'calc(100vh - 120px)',
+      chatTop: mob ? '0px' : 'auto',
+      chatRight: mob ? '0px' : 'clamp(16px,3vw,26px)',
+      chatLeft: mob ? '0px' : 'auto',
+      chatBottom: mob ? '0px' : 'calc(clamp(16px,3vw,26px) + 76px)',
+      chatRadius: mob ? '0px' : '16px',
+      chatBack: mob ? 'flex' : 'none',
+      chatClose: mob ? 'none' : 'block',
+      quickWrap: mob ? 'nowrap' : 'wrap',
+      quickOverflow: mob ? 'auto' : 'visible',
+      chatBodyRef: el => { this.chatBody = el; },
+      messages: s.messages.map(m => ({
+        key: m.id, text: m.text, time: m.time,
+        align: m.from === 'me' ? 'flex-end' : 'flex-start',
+        bg: m.from === 'me' ? '#D9FDD3' : '#fff',
+        radius: m.from === 'me' ? '10px 10px 2px 10px' : '10px 10px 10px 2px',
+        tick: m.from === 'me' ? '✓✓' : ''
+      })),
+      typing: s.typing,
+      showQuick: !s.typing,
+      quickReplies: [
+        { key: 'r', label: 'Reservar mesa', onClick: () => this.userSays('Reservar mesa') },
+        { key: 'c', label: 'Ver la carta', onClick: () => this.userSays('Ver la carta') },
+        { key: 'e', label: 'Eventos privados', onClick: () => this.userSays('Eventos privados') }
+      ],
+      showActionBtn: !!s.action && !s.typing,
+      actionBtnLabel: s.action ? s.action.label : '',
+      actionBtnClick: () => {
+        if (!s.action) return;
+        if (mob) this.setState({ chatOpen: false });
+        this.scrollTo(s.action.target);
+      },
+      chatInput: s.chatInput,
+      setChatInput: e => this.setState({ chatInput: e.target.value }),
+      chatKeyDown: e => { if (e.key === 'Enter') { e.preventDefault(); if (this.state.chatInput.trim()) this.userSays(this.state.chatInput.trim()); } },
+      sendChat: () => { if (s.chatInput.trim()) this.userSays(s.chatInput.trim()); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

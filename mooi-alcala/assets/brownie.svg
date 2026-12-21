@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="name">
+  <title id="name">Brownie de chocolate con nueces pecanas</title>
+  <defs>
+    <pattern id="cacao" patternUnits="userSpaceOnUse" width="49" height="43">
+      <path d="m9 12 3 2m25 11 2-1M17 37h1" fill="none" stroke="#48221f" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="23" cy="21" r="1.5" fill="#e69f67"/>
+    </pattern>
+    <g id="pecan" stroke="#4b261f" stroke-width="3" fill="#ecac6c" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-21 0q1-9 12-8Q3-14 10-9q12-1 11 8Q20 8 9 7 0 12-8 8-21 9-21 0Z"/>
+      <path d="M-16 1Q-7-2 0 0t15-2M-6 0l3-5M4 1l4 4" fill="none" stroke-width="2.5"/>
+    </g>
+    <g id="square" stroke="#432221" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-109-3 16-39 114-4 110 52-13 91-107 50Z" fill="#61322b"/>
+      <path d="M-109-3-13 31 114-4 110 52-13 91-107 50Z" fill="url(#cacao)"/>
+      <path d="M-13 31 114-4 110 52-13 91Z" fill="#431d20" opacity=".57"/>
+      <path d="M-109-3-95-11-89-10-47-23-40-21-19-29 17-39 55-26 60-22 88-15 93-11 114-4 112 4 93 9 86 8 78 15 29 28 18 26 12 33-13 40-45 27-48 21-55 23-98 8-108 4Z" fill="#a4573d"/>
+      <path d="M-91 1l40 14 9-1 11 7 20 8 19-5M29 19 67 9M-34-18-27-13-6-12-4-7 11 0 2 5M48-18l-13 7 6 6M-70-8l15 5" fill="none" stroke="#e09964" stroke-width="3"/>
+      <path d="M-69 27l16 7-11 4ZM-38 63l12-5-3 10ZM23 54l17-4-10 10ZM71 35l12 1-9 7Z" fill="#f3bd82" stroke-width="2.5"/>
+      <use href="#pecan" transform="translate(-44 1) rotate(15) scale(.8)"/>
+      <use href="#pecan" transform="translate(46 1) rotate(-17) scale(.8)"/>
+    </g>
+  </defs>
+  <rect width="480" height="360" fill="#f7ded1"/>
+  <ellipse cx="243" cy="261" rx="151" ry="48" fill="#c15f43" opacity=".28"/>
+  <g stroke="#004438" stroke-width="4">
+    <ellipse cx="237" cy="250" rx="155" ry="48" fill="#d55042"/>
+    <ellipse cx="237" cy="243" rx="158" ry="46" fill="#fff8eb"/>
+    <ellipse cx="237" cy="243" rx="135" ry="33" fill="none" stroke-width="2"/>
+  </g>
+  <use href="#square" transform="translate(236 181) rotate(6)"/>
+  <use href="#square" transform="translate(238 118) rotate(-9)"/>
+  <use href="#pecan" transform="translate(222 102) rotate(-20)"/>
+  <use href="#pecan" transform="translate(355 252) rotate(-12) scale(.67)"/>
+  <path d="m145 260 9-4 3 8-12-1Zm23-5 4-2 3 5-6 1Zm161 15 6-7 9 4-8 5Z" fill="#61322b"/>
+  <g stroke="#d55042" stroke-width="5" stroke-linecap="round">
+    <path d="M102 106V73m-16 16h33M91 78l23 23M91 101l23-23"/>
+    <path d="M369 135v26m-13-13h26M360 139l18 18m0-18-18 18"/>
+  </g>
+  <g fill="#004438"><circle cx="304" cy="52" r="4"/><circle cx="315" cy="65" r="4"/><circle cx="294" cy="66" r="4"/></g>
+</svg>

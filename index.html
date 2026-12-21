@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Propuestas comerciales · Nodo Studio</title>
+<meta name="description" content="Prototipos web interactivos de Nodo Studio para gastronomía y hostelería.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ff562c'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:DM;src:url(duo-harinero/assets/dmsans400.ttf)}
+@font-face{font-family:DM;src:url(duo-harinero/assets/dmsans700.ttf);font-weight:700}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 6%;max-width:1536px;background:#f8f7f3;color:#202120;font:16px/1.45 DM,Arial,sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:94px;border-bottom:1px solid #cacac2;font-size:23px;letter-spacing:-1.3px}
+header b:before{content:'';display:inline-block;width:17px;height:17px;background:#fb5126;border-radius:50%;margin-right:8px}
+small{font-size:12px;letter-spacing:1.2px;font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(42px,6.1vw,94px);line-height:1;letter-spacing:-.07em;margin:8vh 0 20px}
+h1 span{color:#fb5126}
+p{margin:0;font-size:clamp(16px,1.3vw,20px);color:#54554f}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:50px 0 72px}
+article{min-width:0}
+a{text-decoration:none;color:inherit;display:block}
+figure{aspect-ratio:1.5;margin:0 0 21px;overflow:hidden;border-radius:16px;background:#e8e7e4}
+img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+a:hover img{transform:scale(1.035)}
+h2{font-size:clamp(23px,2.1vw,34px);line-height:1.2;letter-spacing:-.055em;margin:0}
+h2:after{content:'↗';float:right;font-weight:400;font-size:0.9em}
+a:hover h2{color:#b93415}
+.row{margin-top:19px;border-top:1px solid #cacac2;padding-top:16px}
+.row span,footer{font-size:14px;color:#5a5a55}
+button{color:#202120;font:700 14px DM,Arial,sans-serif;cursor:pointer;background:transparent;border:1px solid #b5b4ab;border-radius:24px;padding:12px 15px;white-space:nowrap}
+button:hover,button:focus-visible{background:#202120;color:#fff}
+input{width:100%;margin-top:10px;font:inherit}
+footer{padding:25px 0 34px;border-top:1px solid #cacac2}
+@media(max-width:980px){section{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px}}
+@media(max-width:680px){section{grid-template-columns:1fr;margin:32px 0 48px}header{height:76px}h1{margin-top:44px;font-size:clamp(40px,11vw,62px)}h2{font-size:27px}figure{aspect-ratio:1.8;margin-bottom:16px}.row{margin-top:14px;padding-top:12px}small{font-size:10px}footer{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){a:hover img{transform:none}}
+</style>
+</head>
+<body>
+<header><b>Nodo Studio</b><small>Propuestas web</small></header>
+<main><h1>Propuestas comerciales<span>.</span></h1>
+<p>Abrí una demo para probarla o copiá su enlace para compartirla.</p>
+<section aria-label="Demos disponibles">
+<article><a href="duo-harinero/"><figure><img src="duo-harinero/assets/masa.jpg" alt=""></figure><h2>El Dúo Harinero</h2></a>
+<div class="row"><span>Catálogo profesional</span><button>Copiar enlace</button></div></article>
+<article><a href="dona-luz/"><figure><img src="dona-luz/assets/hero/hero-3.png" alt=""></figure><h2>Doña Luz Rooftop</h2></a>
+<div class="row"><span>Terraza y coctelería</span><button>Copiar enlace</button></div></article>
+<article><a href="mooi-alcala/"><figure><img src="mooi-alcala/assets/iced-latte.jpeg" alt=""></figure><h2>MÖOI Alcalá</h2></a>
+<div class="row"><span>Café y brunch</span><button>Copiar enlace</button></div></article>
+</section></main>
+<footer><b>Nodo Studio</b><span>Prototipos interactivos · Sin pedidos ni reservas reales</span></footer>
+<script>
+for(const card of document.querySelectorAll('article')){
+ const btn=card.querySelector('button'),url=card.querySelector('a').href;
+ btn.setAttribute('aria-label','Copiar enlace de '+card.querySelector('h2').textContent);
+ btn.setAttribute('aria-live','polite');
+ btn.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(url);
+   btn.textContent='Copiado ✓';
+   clearTimeout(btn.timer);
+   btn.timer=setTimeout(()=>btn.textContent='Copiar enlace',2100);
+  }catch{
+   const input=card.querySelector('input')||document.createElement('input');
+   input.readOnly=true;input.value=url;input.setAttribute('aria-label','Enlace para copiar');
+   card.append(input);input.select();
+  }
+ };
+}
+</script></body></html>
