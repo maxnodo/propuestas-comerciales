@@ -4,11 +4,12 @@
 
 | Propuesta | Enlace para compartir | Archivos |
 | --- | --- | --- |
+| La Revolución Burger | https://maxnodo.github.io/propuestas-comerciales/la-revolucion/ | [la-revolucion](la-revolucion/) |
 | El Dúo Harinero 2.1 | https://maxnodo.github.io/propuestas-comerciales/duo-harinero/ | [duo-harinero](duo-harinero/) |
 | Doña Luz Rooftop | https://maxnodo.github.io/propuestas-comerciales/dona-luz/ | [dona-luz](dona-luz/) |
 | MÖOI Alcalá | https://maxnodo.github.io/propuestas-comerciales/mooi-alcala/ | [mooi-alcala](mooi-alcala/) |
 
-Son prototipos comerciales públicos. Cada carpeta tiene su propia guía de pruebas. Los pedidos y las reservas de demostración no se tramitan.
+Son prototipos comerciales de Nodo Studio. Cada carpeta tiene su propia guía de pruebas. Los pedidos y las reservas de demostración no se tramitan.
 
 ## Cómo actualizar las propuestas
 

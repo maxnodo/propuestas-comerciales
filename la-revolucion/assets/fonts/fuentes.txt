@@ -1,0 +1,11 @@
+bowlbyonesc.woff2
+https://fonts.gstatic.com/s/bowlbyonesc/v27/DtVlJxerQqQm37tzN3wMug9P_g_2og.woff2
+
+bowlbyonesc-OFL.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/bowlbyonesc/OFL.txt
+
+dmsans.woff2
+https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2
+
+dmsans-OFL.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/OFL.txt

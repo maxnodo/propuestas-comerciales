@@ -6,7 +6,7 @@ Esta guía se aplica al repositorio público [maxnodo/propuestas-comerciales](ht
 
 1. Revisá `git status -sb`, el último commit, el [README general](README.md) y el [índice](index.html). Antes de editar una marca, leé la guía de su carpeta. Respetá los cambios locales que ya existan.
 2. Si el usuario solo pide recuperar el contexto, resumí lo que encontraste y el estado de publicación. Si pide una tarea concreta, continuá con ella.
-3. El punto de partida son tres demos publicadas y verificadas en móvil y escritorio. Cada una tiene un enlace permanente. El [portfolio de propuestas](https://maxnodo.github.io/propuestas-comerciales/) reúne las tres y permite copiar cada enlace por separado.
+3. El [portfolio de propuestas](https://maxnodo.github.io/propuestas-comerciales/) reúne cuatro demos publicadas y verificadas en móvil y escritorio. Cada una tiene un enlace permanente que se puede copiar por separado.
 4. La colección es la base para las próximas propuestas. Las versiones anteriores de [Doña Luz](https://maxnodo.github.io/donaluz-rooftop-demo/) y [MÖOI](https://maxnodo.github.io/mooi-madrid-mvp/) siguen en repositorios independientes. Los cambios aquí no se sincronizan con ellas.
 
 ## Qué buscamos demostrar
@@ -16,6 +16,12 @@ Nodo Studio prepara versiones 2.0 de webs de potenciales clientes. El objetivo e
 Mantené la identidad de cada marca. Priorizá fotos propias, tipografía legible, un recorrido corto y una acción concreta. Cuando cambie el escenario, revisá que la imagen, el texto, la recomendación y el destino del botón sean coherentes. Usá las demos como referencia de funcionamiento y adaptá el diseño al negocio.
 
 ## Proyectos y pruebas de referencia
+
+### [La Revolución Burger](https://maxnodo.github.io/propuestas-comerciales/la-revolucion/)
+
+- El [constructor](la-revolucion/) funciona como aplicación estática. La [guía](la-revolucion/README.md) explica los precios, el material gráfico y las pruebas.
+- Mantené las fuentes Vite y la escena de Blender en el proyecto de trabajo. Generá el sitio con `npm run build` y copiá el contenido de `dist/` a `la-revolucion/`, conservando el README y revisando los archivos generados obsoletos. No edites a mano los archivos minificados.
+- Probá cheddar, bacon, tomate y lechuga. El total debe ser 13,60 €. Añadí la burger y revisá la miniatura, edición, local y seguimiento simulado. Las referencias de precio proceden de la carta y configurador de Príncipe de Asturias.
 
 ### [El Dúo Harinero 2.1](https://maxnodo.github.io/propuestas-comerciales/duo-harinero/)
 
@@ -46,7 +52,7 @@ Mantené la identidad de cada marca. Priorizá fotos propias, tipografía legibl
 3. Creá una carpeta con nombre corto, en minúsculas y con guiones. Incluí `index.html`, estilos, lógica, recursos y un README con pruebas. Usá rutas relativas y respetá las mayúsculas de los archivos. GitHub Pages sirve cada demo bajo `/propuestas-comerciales/<marca>/`.
 4. Elegí las variables que tengan sentido para el negocio. Ofrecé controles manuales para mostrar distintos escenarios al instante. Las tres demos de Madrid usan Open-Meteo con coordenadas fijas y sin pedir la ubicación. Si falla la API o los datos están desactualizados, conservá un recorrido manual funcional.
 5. Aclarale al visitante qué es una simulación. Las demos actuales no tramitan pedidos, pagos ni reservas. Validá disponibilidad, horarios, precios, derechos de imagen y condiciones de servicios antes de un lanzamiento comercial. El repositorio es público. Mantené fuera claves, conversaciones, contactos privados y material confidencial.
-6. Añadí la propuesta al índice y a la tabla del README general. Revisá el título, la descripción, `og:url` y la URL absoluta de `og:image` para compartir por WhatsApp. Conservá los enlaces existentes. El índice carga fuentes desde `duo-harinero/assets/` y fotos de las tres carpetas.
+6. Añadí la propuesta al índice y a la tabla del README general. Revisá el título, la descripción, `og:url` y la URL absoluta de `og:image` para compartir por WhatsApp. Conservá los enlaces existentes. El índice carga fuentes desde `duo-harinero/assets/` y fotos de cada carpeta.
 7. Si el usuario pide un mensaje de presentación, redactá un WhatsApp breve con el enlace individual, una ventaja concreta y uno o dos pasos para probarla.
 
 ## Continuar en Windows
