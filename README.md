@@ -4,6 +4,7 @@
 
 | Propuesta | Enlace para compartir | Archivos |
 | --- | --- | --- |
+| Pizza & Gatos | https://maxnodo.github.io/propuestas-comerciales/pizza-y-gatos/ | [pizza-y-gatos](pizza-y-gatos/) |
 | La Revolución Burger | https://maxnodo.github.io/propuestas-comerciales/la-revolucion/ | [la-revolucion](la-revolucion/) |
 | El Dúo Harinero 2.1 | https://maxnodo.github.io/propuestas-comerciales/duo-harinero/ | [duo-harinero](duo-harinero/) |
 | Doña Luz Rooftop | https://maxnodo.github.io/propuestas-comerciales/dona-luz/ | [dona-luz](dona-luz/) |

@@ -6,7 +6,7 @@ Esta guía se aplica al repositorio público [maxnodo/propuestas-comerciales](ht
 
 1. Revisá `git status -sb`, el último commit, el [README general](README.md) y el [índice](index.html). Antes de editar una marca, leé la guía de su carpeta. Respetá los cambios locales que ya existan.
 2. Si el usuario solo pide recuperar el contexto, resumí lo que encontraste y el estado de publicación. Si pide una tarea concreta, continuá con ella.
-3. El [portfolio de propuestas](https://maxnodo.github.io/propuestas-comerciales/) reúne cuatro demos publicadas y verificadas en móvil y escritorio. Cada una tiene un enlace permanente que se puede copiar por separado.
+3. El [portfolio de propuestas](https://maxnodo.github.io/propuestas-comerciales/) reúne cinco demos publicadas y verificadas en móvil y escritorio. Cada una tiene un enlace permanente que se puede copiar por separado.
 4. La colección es la base para las próximas propuestas. Las versiones anteriores de [Doña Luz](https://maxnodo.github.io/donaluz-rooftop-demo/) y [MÖOI](https://maxnodo.github.io/mooi-madrid-mvp/) siguen en repositorios independientes. Los cambios aquí no se sincronizan con ellas.
 
 ## Qué buscamos demostrar
@@ -16,6 +16,12 @@ Nodo Studio prepara versiones 2.0 de webs de potenciales clientes. El objetivo e
 Mantené la identidad de cada marca. Priorizá fotos propias, tipografía legible, un recorrido corto y una acción concreta. Cuando cambie el escenario, revisá que la imagen, el texto, la recomendación y el destino del botón sean coherentes. Usá las demos como referencia de funcionamiento y adaptá el diseño al negocio.
 
 ## Proyectos y pruebas de referencia
+
+### [Pizza & Gatos](https://maxnodo.github.io/propuestas-comerciales/pizza-y-gatos/)
+
+- La [guía](pizza-y-gatos/README.md) documenta la carta seleccionada y el configurador de Last.app. El constructor de Three.js y la aplicación Vite se mantienen en el proyecto fuente independiente. Al actualizar, generá la versión estática con `npm run portable` y copiá el contenido de `dist/`, conservando la guía.
+- Probá giro, inclinación, separación de capas y cambio de ingredientes. La pizza inicial cuesta 14,80 €. Con «Reiniciar» vuelve a la base de 11,00 €. Revisá la Carbonara, el cambio de precio al editar y la simulación de recogida.
+- Las recetas de carta tienen un importe fijo. Al cambiar los ingredientes se aplica la tarifa personalizada. La demo simula pedidos y no se conecta a Last.app.
 
 ### [La Revolución Burger](https://maxnodo.github.io/propuestas-comerciales/la-revolucion/)
 
