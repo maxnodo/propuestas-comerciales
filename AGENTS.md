@@ -17,13 +17,15 @@ Mantené la identidad de cada marca. Priorizá fotos propias, tipografía legibl
 
 ## Proyectos y pruebas de referencia
 
-### [El Dúo Harinero 2.0](https://maxnodo.github.io/propuestas-comerciales/duo-harinero/)
+### [El Dúo Harinero 2.1](https://maxnodo.github.io/propuestas-comerciales/duo-harinero/)
 
 - [Guía](duo-harinero/README.md) · [Lógica](duo-harinero/app.js) · [Catálogo](duo-harinero/catalogo.js) · [Estilos](duo-harinero/estilo.css) · [Fuentes de imágenes](duo-harinero/fuentes.json).
 - La web original es [duoharinero.com](https://duoharinero.com/). La verificación de acceso limitó el análisis inicial. Se recuperaron el logo, la foto de amasado y otros recursos de archivo. Las fotografías ilustrativas completan los sectores sin material propio.
-- El botón de Madrid combina panadería, pastelería, heladería y hostelería con sol, frío o lluvia y cuatro campañas. Son 48 combinaciones. En «Día a día» manda el clima. En Navidad, San Valentín y Semana Santa la campaña define la portada y los tres primeros productos, y el clima completa la selección.
+- El botón de Madrid combina panadería, pastelería, heladería y hostelería con sol, calor, frío o lluvia y cuatro campañas. Son 64 combinaciones. En «Día a día» manda el clima. En Navidad, San Valentín y Semana Santa la campaña define la portada y los tres primeros productos, y el clima completa la selección.
 - Probá **Pastelería → Día a día → Frío** y después **Lluvia**. La recomendación pasa de chocolate fundido a brownies. «Ahora» consulta el tiempo al aplicar la selección.
-- Hay 237 referencias históricas de muestra, sin precios ni existencias en vivo. Buscá `30255`, guardá un favorito y descargá la lista de prueba. En Formación, 450 unidades de 70 g de harina panificable requieren 31,5 kg, por lo que hay que pedir dos sacos de 25 kg. Los favoritos y la lista se guardan en el navegador.
+- El catálogo combina 1.931 fichas y variantes con acceso independiente a 6.300 enlaces del [índice de tienda](duo-harinero/tienda.js). Las colecciones se solapan. Confirmá códigos, formatos e imágenes antes de un lanzamiento comercial.
+- El [asistente](duo-harinero/asistente.js) interpreta texto y dictado opcional. Probá «100 kg de harina panificable y 2 cajas de cacao IRCA» y comprobá 102 kg. El [pedido](duo-harinero/pedidos.js) y las listas se guardan en el navegador. El botón de WhatsApp prepara una consulta sin destinatario ni envío automático.
+- Buscá 01206 y 1206 y compará con 11202, una referencia con dos resultados distintos. En Formación, 450 unidades de 70 g de harina panificable requieren dos sacos de 25 kg. Los estilos de catálogo y chat están en [pedidos.css](duo-harinero/pedidos.css).
 
 ### [Doña Luz Rooftop](https://maxnodo.github.io/propuestas-comerciales/dona-luz/)
 

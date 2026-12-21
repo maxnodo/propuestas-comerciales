@@ -150,5 +150,22 @@
   "25.jpg": "https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=1100&q=85",
   "17.jpg": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1080&q=85",
   "2.jpg": "https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=1100&q=85",
-  "9.jpg": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1100&q=85"
+  "9.jpg": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1100&q=85",
+  "catalogo": {
+    "origen": "Catálogos públicos de El Dúo Harinero. Recursos internos para evaluación. Confirmar permisos y vigencia antes de publicar.",
+    "documentos": {
+      "m": "https://duoharinero.com/wp-content/uploads/2025/08/Catalogo-materias-primas-25.pdf",
+      "h": "https://duoharinero.com/wp-content/uploads/2026/02/Nuevo-Catalogo-de-hosteleria-El-Duo-Harinero.pdf",
+      "d": "https://duoharinero.com/wp-content/uploads/2023/03/Tasty-Catalogo-2023.pdf"
+    },
+    "nomenclatura": "Inicial del documento, página PDF y número de imagen en la página, desde 0. Optimización WebP. Las imágenes de familia son ilustrativas. La coincidencia por posición en Decoración es orientativa.",
+    "tienda": "https://tienda-duoharinero.com/sitemap_index.xml",
+    "fotografiasTienda": {
+      "f1307": "https://tienda-duoharinero.com/wp-content/uploads/2024/01/01307.jpg",
+      "f9062": "https://tienda-duoharinero.com/wp-content/uploads/2024/01/09062.jpg",
+      "f11253": "https://tienda-duoharinero.com/wp-content/uploads/2023/04/11253.jpg",
+      "f1206": "https://tienda-duoharinero.com/wp-content/uploads/2023/04/HARINA-DE-TRIGO-PANIFICABLE-DUO.jpg",
+      "f10107": "https://tienda-duoharinero.com/wp-content/uploads/2024/01/10107.jpg"
+    }
+  }
 }

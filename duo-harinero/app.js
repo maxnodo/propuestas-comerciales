@@ -1,6 +1,14 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const shapes={
+ chat:'M20 11.5a8.6 8.6 0 0 1-9 8.5 10 10 0 0 1-3.5-.7L3 21l1.5-4A8.6 8.6 0 0 1 3 11.5a8.6 8.6 0 0 1 8.5-8.4A8.6 8.6 0 0 1 20 11.5Z M8 10h7M8 13.5h4',
+ mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6',
+ clock:'M12 4a8 8 0 1 1-7.5 5M3 4v5h5M12 8v5l3 2',
+ send:'M12 20V4m-7 7 7-7 7 7',hot:'M13 4a3 3 0 0 0-6 0v9a5 5 0 1 0 6 0ZM10 10v8M17 5h4M17 9h3',
+ phone:'M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 7 2 3 5 3',
+ copy:'M9 9h12v12H9zM5 15H3V3h12v2',
+ download:'M4 16v4h16v-4M12 3v12M7 10l5 5 5-5',
+
  right:'M4 12h16m-7-7 7 7-7 7',left:'M20 12H4m7-7-7 7 7 7',up:'M5 19 19 5M6 5h13v13',down:'m5 9 7 7 7-7',
  x:'M5 5l14 14M5 19 19 5',plus:'M4 12h16M12 4v16',minus:'M4 12h16',menu:'M3 6h18M3 12h18M3 18h18',
  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.2 5.3L21 21',
@@ -25,10 +33,16 @@ $$('[data-icon]').forEach(i=>i.innerHTML=svg(i.dataset.icon));
 const sectors=[
  {name:'Panadería',symbol:'wheat',photo:'masa',tile:0,headline:['Todo empieza','con la harina.'],lead:'Harinas, semillas y mejorantes para dar carácter a cada hornada de tu obrador.',base:'1206 11256 11253 7463 1307 1120 7264 11265 11208 11280 1201 1122'},
  {name:'Pastelería',symbol:'cookie',photo:'coulant',tile:4,headline:['El arte está','en el detalle.'],lead:'Chocolates, rellenos y decoraciones para dar tu toque personal a cada creación.',base:'52384 9062 5302 9095 9039 11455 1201 9178 9079 14454 52519 50027'},
- {name:'Heladería',symbol:'ice',photo:10,tile:12,headline:['El sabor de','cada estación.'],lead:'Pastas, cremas y toppings para crear nuevos sabores en tu vitrina de helados.',base:'30255 9217 11455 9055 9079 52384 9178 9062 7216 52519 9039 11412'},
+ {name:'Heladería',symbol:'ice',photo:10,tile:12,headline:['El sabor de','cada estación.'],lead:'Pastas, cremas y toppings para crear nuevos sabores en tu vitrina de helados.',base:'RU325006 RU313006 RU113004 RU125005 30255 9217 11455 9055 9079 52384 9178 9062 7216 52519 9039 11412'},
  {name:'Hostelería',symbol:'plate',photo:14,tile:15,headline:['El oficio de','dar de comer.'],lead:'Ingredientes de cocina, productos gourmet y menaje para el día a día de tu equipo.',base:'2305 45611 12146 12217 M-510540 2324 1336 45600 1253 9403 2302 12700'}
 ];
 const moods={
+ hot:['Calor',35,[
+ ['Panes para bocadillos','Harinas y semillas para preparar bocadillos de verano.',2,'1206 1307 11256 11280'],
+ ['Postres de verano','Pistacho, chocolate blanco y almendra para postres fríos.',4,'30255 9039 11455 10107'],
+ ['Helados para llevar','Tarrinas individuales de pistacho, mango, limón y chocolate para los días de calor.',12,'RU313006 RU113004 RU113005 RU313001'],
+ ['Helados de terraza','Sirve helado de pistacho y mango en copa con sirope y barquillos de chocolate.',15,'RU325006 RU125004 19270 52384']]],
+
  sun:['Sol',25,[
  ['Pan de semillas','Sésamo y cereales para una corteza crujiente.',0,'11256 1206 11253 11280'],
  ['Tartas de fruta','Acabados ligeros con chocolate blanco, cerezas y almendra.',4,'9039 14454 10107 1201'],
@@ -68,45 +82,17 @@ const lessons=[
  ['Bollería y pastelería','Amador Castillo','8','Prepara una selección de harinas y rellenos para tus masas laminadas.','1120 9220 10107'],
  ['Postres de verano','Oriol Portabella','4','Elige contrastes de fruta, chocolate y frutos secos para una vitrina de temporada.','9039 14454 11455']
 ];
-const names={'1206':'Harina de trigo panificable Dúo · 25 kg','5302':'Almidón de maíz · 25 kg','11256':'Sésamo negro natural · 900 g','52384':'Abanicos de chocolate blanco y negro · 2,5 kg','1307':'Harina integral de centeno · 25 kg','7463':'Harina a la piedra T80 GMP · 25 kg','1122':'Harina para roscón Achirica · 25 kg','1120':'Harina de gran fuerza Dúo · 25 kg','11280':'Semilla de calabaza pelada · 900 g','11253':'Mezcla de 5 semillas · 1 kg','11455':'Almendra crocanti Tasty Line · 1 kg','9062':'Cacao en polvo IRCA 22/24 · 1 kg','2305':'Aceite de oliva virgen extra · 15 l','14454':'Cereza confitada en mitades · 4 kg','10107':'Almendras laminadas Borges · 5 kg','9095':'Cobertura negra Valor 70 % · 5 kg','9217':'Crema de pistacho · 5 kg','1201':'Harina de trigo floja Cifuentes · 25 kg'};
-const families={harinas:'Harinas y semillas',chocolate:'Chocolate',decoracion:'Decoración',pasteleria:'Ingredientes',menaje:'Menaje',gourmet:'Gourmet',helados:'Heladería'};
 const normalize=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const clean=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const products=new Map(inventario.map(([id,n,c])=>{
- let name=names[id]||n;
- if(/[A-Z]{5}/.test(name)) name=name[0]+name.slice(1).toLowerCase();
- return [id,{id,name,c,key:normalize([id,name,n,families[c]].join(' '))}];
-}));
-const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('duo2.'+k))??f}catch{return f}};
-const save=(k,v)=>{try{localStorage.setItem('duo2.'+k,JSON.stringify(v))}catch{}};
-let sector=0,climate='sun',campaign=0,live=null,profile,selection,view='',filter='',term='';
-const bag=read('pedido',{}),favs=new Set(read('favoritos',[]));
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('duo21.'+k))??f}catch{return f}};
+const save=(k,v)=>{try{localStorage.setItem('duo21.'+k,JSON.stringify(v))}catch{}};
+let sector=0,climate='sun',campaign=0,live=null,profile,selection,view='',period=0;
+const periods=['Ahora en Madrid','Mañana','Tarde','Noche'];
 const panel=$('#panel'),body=$('#body');
 const path=n=>'assets/'+n+'.jpg';
 const action=(act,id,label,content,cls='icon')=>'<button class="'+cls+'" data-act="'+act+'" data-id="'+id+'" aria-label="'+clean(label)+'" title="'+clean(label)+'">'+content+'</button>';
 function notify(msg){
  const e=$('#notice');(panel.open?panel:document.body).append(e);clearTimeout(e.timer);e.textContent=msg;e.classList.add('show');e.timer=setTimeout(()=>e.classList.remove('show'),2400);
-}
-function row(id,cart=false){
- const p=products.get(id);
- if(!p)return '';
- const name=clean(p.name),saved=favs.has(id);
- const img=['5302','11256','52384','30255'].includes(id)?'<img alt="" src="'+path(id)+'">':'<span class="symbol">'+icon(({chocolate:'cookie',menaje:'hat',harinas:'wheat',gourmet:'plate',decoracion:'cookie'})[p.c]||'box')+'</span>';
- return '<div class="row">'+img+'<div class="item"><small>'+families[p.c]+(id.startsWith('s')?'':' · Ref. '+id)+'</small><h3>'+name+'</h3></div>'+
- (cart?'<div class="quantity">'+action('less',id,'Restar '+p.name,icon('minus'))+'<b>'+bag[id]+'</b>'+action('more',id,'Sumar '+p.name,icon('plus'))+'</div>':
- action('heart',id,(saved?'Quitar de favoritos ':'Guardar ')+p.name,icon('heart'),'icon fav '+(saved?'saved':''))+action('add',id,'Añadir '+p.name,icon('plus'),'icon add'))+'</div>';
-}
-const rows=ids=>ids.map(id=>row(id)).join('');
-const quantityLabel=()=>$('#num').textContent+($('#num').textContent==='1'?' unidad':' unidades');
-function count(){
- $('#num').textContent=Object.values(bag).reduce((a,b)=>a+b,0);
- $('.cart').setAttribute('aria-label','Mi pedido, '+quantityLabel());
- $('.fave').classList.toggle('has',favs.size>0);
- save('pedido',bag);save('favoritos',[...favs]);
-}
-function add(ids,n=1){
- for(const id of ids)bag[id]=(bag[id]||0)+n;count();
- notify(ids.length===1?'Añadido al pedido · '+bag[ids[0]]+' ud.':'Selección añadida al pedido');
 }
 function drawPicks(){
  $('#picks').innerHTML='<div class="feature"><img loading="lazy" src="'+path(profile[4]||profile[2])+'" alt="'+profile[0]+'"></div><div>'+rows(selection.slice(0,4))+'</div>';
@@ -128,7 +114,7 @@ function render(){
  }
  $('.eyebrow i').innerHTML=svg(s.symbol);
  $('#kicker').textContent=s.name+' profesional'+(campaign?' · '+c[0]:'');
- const headline=campaign?[['','Sabores de','Un detalle','Dulces de'][campaign],['','Navidad.','para dos.','Pascua.'][campaign]]:climate==='sun'?s.headline:climate==='cold'?['Cuando baja','el termómetro.']:['Para días','de lluvia.'];
+ const headline=campaign?[['','Sabores de','Un detalle','Dulces de'][campaign],['','Navidad.','para dos.','Pascua.'][campaign]]:climate==='sun'?s.headline:climate==='cold'?['Cuando baja','el termómetro.']:climate==='hot'?['Un respiro','para el calor.']:['Para días','de lluvia.'];
  $('h1 span').textContent=headline[0];$('h1 em').textContent=headline[1];
  $('#lead').textContent=campaign?profile[1]:climate==='sun'?s.lead:profile[1];
  $('.cta span').textContent='Explorar '+s.name.toLowerCase();
@@ -137,59 +123,30 @@ function render(){
  $('.weather').innerHTML=icon(live?.symbol||climate)+'<span>Madrid · '+(live?live.temp:m[1])+' °C <small>'+(live?'Ahora':'Demo')+'</small></span>'+icon('down');
  $('.weather').setAttribute('aria-label','Madrid, '+(live?live.temp+' grados ahora':m[1]+' grados simulados')+'. Personalizar clima y campaña');
  $('#recTitle').textContent=profile[0];$('#reason').textContent=profile[1]+(campaign?' Para completar la campaña de '+c[0]+', te proponemos '+base[0].toLowerCase()+' según el tiempo en Madrid.':' Selección para '+s.name.toLowerCase()+'.');
- drawPicks();
+ drawPicks();drawShelf();
 }
 $('#sectors').innerHTML=sectors.map((s,i)=>'<button data-act="sector" data-id="'+i+'" class="tile"><img src="'+path(s.tile)+'" alt=""><span>'+s.name+'</span>'+icon('up')+'</button>').join('');
 $('#classes').innerHTML=lessons.map(([title,author,img],i)=>'<button class="lesson" data-act="lesson" data-id="'+i+'"><img loading="lazy" src="'+path(img)+'" alt=""><b>'+title+'<small>'+author+'</small></b>'+icon('up')+'</button>').join('');
 function open(title,html,mode){
- view=mode;$('#heading').textContent=title;body.innerHTML=html;body.scrollTop=0;
+ if(view==='chat'&&mode!=='chat')stopVoice();
+ if(view==='catalog'&&mode!=='catalog')catalogState.scroll=body.scrollTop;
+ view=mode;panel.dataset.mode=view;$('.return').hidden=!['detail','checkout','store','reset','delete'].includes(mode);$('#heading').textContent=title;body.innerHTML=html;body.scrollTop=0;
  if(!panel.open)panel.showModal();
- panel.querySelector('.panelTop button').focus({preventScroll:true});
+ panel.querySelector('.panelTop button:not([hidden])').focus({preventScroll:true});
 }
-function close(){panel.close()}
+function close(){if(view==='catalog')catalogState.scroll=body.scrollTop;panel.close()}
 panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)close()});
 const button=(act,label,cls='red',id='')=>'<button type="button" class="'+cls+'" data-act="'+act+'" data-id="'+id+'">'+label+'</button>';
 const note=t=>'<p class="note">'+t+'</p>';
-function catalog(search){
- term='';filter='';
- open('Catálogo', '<label class="field">'+icon('search')+'<input type="search" aria-label="Buscar por nombre o referencia" placeholder="Producto o referencia" id="search"></label><select aria-label="Categoría" id="family"><option value="">Todas las categorías</option>'+Object.entries(families).map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select><div id="results"></div>','catalog');
- $('#search').oninput=e=>{term=normalize(e.target.value);results()};
- $('#family').onchange=e=>{filter=e.target.value;results()};
- results();if(search)$('#search').focus();
-}
-function results(){
- const ids=[...products.values()].filter(p=>(!filter||p.c===filter)&&term.split(/\s+/).every(v=>p.key.includes(v))).map(p=>p.id);
- $('#results').innerHTML='<p class="muted" role="status">'+ids.length+' resultados · Catálogo de muestra</p>'+rows(ids)+(ids.length?'':note('Prueba otra palabra o categoría.'))+button('cart','Revisar mi pedido '+icon('bag'),'dark wide');
-}
-function list(title,ids,intro){
- open(title,intro+rows(ids)+button('cart','Revisar mi pedido '+icon('bag'),'dark wide'),'list');
-}
-function favorites(){
- open('Mis favoritos',favs.size?rows([...favs])+button('cart','Ver mi pedido','red wide'):note('Toca el corazón junto a un producto para guardarlo en este navegador.')+button('catalog','Buscar productos','dark wide'),'favs');
-}
-function cart(keep=false){
- const y=keep?body.scrollTop:0;
- const ids=Object.keys(bag);
- const last=read('ultimo',null);
- open('Mi pedido',note('Lista de prueba guardada en este navegador. No se envían pedidos ni se confirma disponibilidad.')+
- (ids.length?ids.map(id=>row(id,true)).join('')+'<div class="between total"><strong>'+ids.length+(ids.length===1?' referencia':' referencias')+'</strong><strong>'+quantityLabel()+'</strong></div>'+button('export','Descargar lista '+icon('down'),'red wide'):
- '<div class="empty">'+icon('bag')+'<h3>Tu lista está vacía</h3></div>'+(last?button('repeat','Recuperar última lista descargada','red wide'):''))+
- button('catalog','Seguir explorando','outline wide')+(ids.length?button('reset','Vaciar lista','link wide'):''),'cart');
- body.scrollTop=y;
-}
-function download(){
- const data=['El Dúo Harinero · Lista de prueba','Referencia | Producto | Cantidad',...Object.entries(bag).map(([id,n])=>(id.startsWith('s')?'Sin referencia':id)+' | '+products.get(id).name+' | '+n),'Sin envío ni confirmación de stock.'].join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download='mi-pedido-duo.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
- save('ultimo',bag);notify('Lista preparada. No se ha enviado ningún pedido.');
-}
-let draft,request;
+let draft,request,returnToChat=false;
 const weatherNote=()=>draft.climate==='live'?'Consulta de Open-Meteo para Madrid.':'Clima simulado. «Ahora» consulta el tiempo real de Madrid.';
 const group=(key,title,options)=>'<fieldset><legend>'+title+'</legend>'+options.map(([id,label,sym])=>'<button data-act="option" data-key="'+key+'" data-id="'+id+'" aria-pressed="'+(draft[key]===id)+'">'+(sym?icon(sym):'')+label+'</button>').join('')+'</fieldset>';
 function personalize(){
  open('Tu selección',note('Combina sector, clima y campaña para adaptar la portada y los ingredientes sugeridos.')+
  group('sector','Tu sector',sectors.map((s,i)=>[i,s.name,s.symbol]))+
- group('climate','Tiempo en Madrid',[['sun','Sol · 25 °C','sun'],['cold','Frío · 7 °C','cold'],['rain','Lluvia · 14 °C','rain'],['live','Ahora','live']])+
+ group('climate','Tiempo en Madrid',[['sun','Sol · 25 °C','sun'],['hot','Calor · 35 °C','hot'],['cold','Frío · 7 °C','cold'],['rain','Lluvia · 14 °C','rain'],['live','Ahora','live']])+
  '<small class="muted" id="status" role="status">'+weatherNote()+'</small>'+
+ group('period','Horario del asistente',periods.map((label,i)=>[i,label]))+
  group('campaign','Campaña',campaigns.map(([label],i)=>[i,label]))+
  note('Las campañas tienen prioridad en la portada. El clima completa la selección del sector.')+button('apply','Aplicar selección '+icon('right'),'red wide'),'personalize');
 }
@@ -206,38 +163,44 @@ async function apply(){
    if(request!==req||!panel.open)return;
    if(![c.temperature_2m,c.weather_code,c.time].every(Number.isFinite)||Math.abs(Date.now()/1000-c.time)>5400)throw Error();
    const snow=(c.weather_code>=71&&c.weather_code<=77)||[85,86].includes(c.weather_code);
-   next=snow?'cold':c.weather_code>=51?'rain':c.temperature_2m<16?'cold':'sun';
+   next=snow?'cold':c.weather_code>=51?'rain':c.temperature_2m<16?'cold':c.temperature_2m>=30?'hot':'sun';
    forecast={temp:Math.round(c.temperature_2m),symbol:next!=='sun'?next:c.weather_code>=2?'cloud':c.is_day===0?'moon':'sun'};
   }catch{
    if(request===req&&$('#status')){ $('#status').textContent='El tiempo no está disponible. Prueba otro clima o vuelve a intentarlo.';$('#status').scrollIntoView({block:'nearest'}); }
    return;
   }finally{clearTimeout(timer)}
  }
- live=forecast;sector=draft.sector;climate=next;campaign=draft.campaign;close();render();
+ live=forecast;sector=draft.sector;climate=next;campaign=draft.campaign;period=draft.period;close();render();if(returnToChat){returnToChat=false;showChat(true)}
  if(live)notify('Tiempo de Madrid · Open-Meteo · '+forecast.temp+' °C');
 }
-panel.onclose=()=>{if(panel.open)return;request?.abort();request=null;view=''};
-const packs={'1206':25000,'1120':25000,'9062':1000,'11256':900,'5302':25000,'9095':5000,'30255':1200,'52384':2500,'11455':1000};
-function calculator(){
- open('Calculadora de envases',note('Introduce las cantidades de tu propia receta. Calculamos envases completos según los formatos del catálogo de muestra.')+
- '<form id="calc"><label>Ingrediente<select id="ing">'+Object.keys(packs).map(id=>'<option value="'+id+'">'+clean(products.get(id).name)+'</option>').join('')+'</select></label><div class="numbers"><label>Unidades<input type="number" id="units" required min="1" max="100000" value="200"></label><label>Gramos por unidad<input id="grams" type="number" required min="0.01" step="0.01" max="50000" value="70"></label></div><output id="out" aria-live="polite"></output><button type="submit" class="red wide">Añadir envases al pedido</button></form>','calculator');
- $('#ing').value='1206';
+panel.onclose=()=>{if(panel.open)return;request?.abort();request=null;stopVoice();view=''};
+function calculator(initial='1206'){
+ open('Calculadora de envases',note('Introduce las cantidades de tu propia receta. Calculamos envases completos según los formatos del catálogo.')+
+ '<form id="calc"><label>Buscar ingrediente<input id="ingSearch" type="search" placeholder="Ej. harina o 01206"></label><label>Ingrediente<select id="ing">'+Object.keys(packs).map(id=>'<option value="'+id+'">'+clean(products.get(id).name+' · '+products.get(id).pack)+'</option>').join('')+'</select></label><div class="numbers"><label>Unidades<input type="number" id="units" required min="1" max="100000" value="200"></label><label>Gramos por unidad<input id="grams" type="number" required min="0.01" step="0.01" max="50000" value="70"></label></div><output id="out" aria-live="polite"></output><button type="submit" class="red wide">Añadir envases al pedido</button></form>','calculator');
+ $('#ing').value=packs[initial]?initial:'1206';
+ $('#ingSearch').oninput=e=>{
+  const items=findProducts(e.target.value).filter(p=>p.g);
+  $('#ing').innerHTML=items.map(p=>'<option value="'+p.id+'">'+clean(p.name+' · '+p.pack)+'</option>').join('')||'<option value="">Sin formatos de peso</option>';
+  $('#calc button').disabled=!items.length;
+  calculate();
+ };
  function calculate(){
   const product=$('#ing').value,g=Number($('#units').value)*Number($('#grams').value),n=Math.ceil(Math.round(g*100)/(100*packs[product]));
-  const valid=$('#calc').checkValidity();
+  const valid=$('#calc').checkValidity()&&n>0&&n<=99999;
   $('#out').textContent=valid?(g/1000).toLocaleString('es-ES',{maximumFractionDigits:5})+' kg en total · '+n+(n===1?' envase':' envases'):'Revisa las cantidades';
   return {product,n,valid};
  }
  $('#calc').oninput=calculate;
- $('#calc').onsubmit=e=>{e.preventDefault();const {product,n,valid}=calculate();if(valid){add([product],n);cart()}};
+ $('#calc').onsubmit=e=>{e.preventDefault();const {product,n,valid}=calculate();if(valid&&add([product],n))cart()};
  calculate();
 }
 function choose(n){sector=(n+4)%4;render()}
-function openSelection(){list(sectors[sector].name,selection,note(profile[0]+' · '+profile[1])+'<p class="muted">Formatos de muestra. Confirma la disponibilidad con el proveedor.</p>')}
+function openSelection(){
+ list(sectors[sector].name,selection,note(profile[0]+' · '+profile[1])+button('sectorCatalog','Catálogo de '+sectors[sector].name.toLowerCase()+' '+icon('right'),'link'));
+}
 const actions={
  close,prev:()=>choose(sector-1),next:()=>choose(sector+1),
  sector:id=>{choose(+id);$('#inspiracion').scrollIntoView()},selection:openSelection,
- catalog:()=>catalog(false),search:()=>catalog(true),favs:favorites,cart:()=>cart(),
  heart:id=>{
   if(favs.has(id))favs.delete(id);else favs.add(id);
   count();
@@ -247,11 +210,9 @@ const actions={
   });
  },
  add:id=>add([id]),all:()=>{add(selection.slice(0,4));cart()},
- more:id=>{bag[id]++;count();cart(true)},less:id=>{if(--bag[id]<=0)delete bag[id];count();cart(true)},
- export:download,repeat:()=>{Object.assign(bag,read('ultimo',{}));count();cart()},
  reset:()=>open('¿Vaciar la lista?',note('Se quitarán los productos de este pedido. Tus favoritos se conservarán.')+button('confirm','Vaciar lista','red wide')+button('cart','Volver','outline wide'),'reset'),
  confirm:()=>{for(const id in bag)delete bag[id];count();cart()},
- personalize:()=>{draft={sector,climate:live?'live':climate,campaign};personalize()},
+ personalize:()=>{returnToChat=view==='chat';draft={sector,climate:live?'live':climate,campaign,period};personalize()},
  option:(id,b)=>{
   request?.abort();request=null;
   const key=b.dataset.key;
@@ -264,8 +225,6 @@ const actions={
   list(name,ids.split(' '),note('Archivo de formación · '+author)+'<img alt="" class="example" src="'+path(img)+'">'+note(desc)+note('Selección orientativa para la demo. No corresponde a una receta oficial.')+button('calculator','Calcular cantidades','outline wide'));
  },
  contact:()=>open('Contacto comercial',note('El Dúo Harinero · Camino de las Hormigueras 108, 28031 Madrid.')+'<a class="red wide" href="tel:+34917788411">91 778 84 11</a><a class="outline wide" href="mailto:comercial@duoharinero.com">comercial@duoharinero.com</a>'+note('Datos públicos de la empresa. Estos enlaces abren tu aplicación de teléfono o correo.'),'contact'),
- about:()=>open('Sobre la demo',note('Propuesta de Nodo Studio para El Dúo Harinero. Las referencias provienen de copias históricas del catálogo de la tienda. Las fotos de ambiente combinan material de la marca y fotografías ilustrativas de Unsplash.')+note('Los favoritos y la lista se guardan en este navegador. No se tramitan pedidos ni se comprueban precios, existencias o inscripciones.')+note('Los escenarios de clima y las campañas son ilustrativos. «Ahora» consulta el tiempo al aplicar la selección, sin usar tu ubicación.')+'<a class="link wide" target="_blank" rel="noopener" href="https://open-meteo.com/">Datos meteorológicos de Open-Meteo ↗</a>','about'),
- nav:()=>open('Menú',button('catalog','Catálogo','navLink')+button('favs','Mis favoritos','navLink')+['Sectores','Inspiración','Formación','Nosotros'].map(t=>'<a class="navLink" href="#'+normalize(t)+'" data-act="close">'+t+icon('right')+'</a>').join('')+button('personalize','Personalizar selección','outline wide'),'nav')
+ nav:()=>open('Menú',button('chat','Pedir por chat '+icon('chat'),'navLink')+button('history','Mis listas','navLink')+button('catalog','Catálogo','navLink')+button('favs','Mis favoritos','navLink')+['Sectores','Inspiración','Formación','Nosotros'].map(t=>'<a class="navLink" href="#'+normalize(t)+'" data-act="close">'+t+icon('right')+'</a>').join('')+button('personalize','Personalizar selección','outline wide'),'nav')
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)actions[b.dataset.act]?.(b.dataset.id,b)});
-count();render();

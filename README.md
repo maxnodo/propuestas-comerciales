@@ -4,7 +4,7 @@
 
 | Propuesta | Enlace para compartir | Archivos |
 | --- | --- | --- |
-| El Dúo Harinero | https://maxnodo.github.io/propuestas-comerciales/duo-harinero/ | [duo-harinero](duo-harinero/) |
+| El Dúo Harinero 2.1 | https://maxnodo.github.io/propuestas-comerciales/duo-harinero/ | [duo-harinero](duo-harinero/) |
 | Doña Luz Rooftop | https://maxnodo.github.io/propuestas-comerciales/dona-luz/ | [dona-luz](dona-luz/) |
 | MÖOI Alcalá | https://maxnodo.github.io/propuestas-comerciales/mooi-alcala/ | [mooi-alcala](mooi-alcala/) |
 
